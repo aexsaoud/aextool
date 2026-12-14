@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AEX TOOLS HUB</title>
+    <title>AEX Tools Hub</title>
     <link rel="manifest" href="manifest.json">
     <!-- PWA WebAPK & Manifest Setup (Light #e0e5ec Default to Prevent Startup Flash) -->
     <link rel="manifest" href="data:application/manifest+json;utf8,%7B%22name%22%3A%22AEX%20Tools%20Hub%22%2C%22short_name%22%3A%22AEX%20Tools%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23e0e5ec%22%2C%22theme_color%22%3A%22%23e0e5ec%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Butf8%2C%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%20width%3D'512'%20height%3D'512'%3E%3Crect%20width%3D'512'%20height%3D'512'%20rx%3D'120'%20fill%3D'%237c3aed'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'58%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20fill%3D'white'%20font-family%3D'sans-serif'%20font-weight%3D'900'%20font-size%3D'190'%3EAEX%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
@@ -13,7 +13,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome & Cropper CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
@@ -483,9 +483,6 @@
             border: 1px solid var(--neu-border-subtle);
         }
 
-        /* Mirror Camera Flip Utility */
-        .mirror-view { transform: scaleX(-1); }
-
         /* Drag highlight for PDF Organize */
         .org-page-item.dragging { opacity: 0.45; }
         .org-page-item.drag-over { outline: 2px dashed var(--neu-accent); outline-offset: 2px; }
@@ -513,6 +510,88 @@
         .pdf-text-box.edited {
             border: 1.5px solid #10b981;
         }
+        /* PDF CROPPER — stable controls on narrow phone screens */
+        #pdfcrop-stage {
+            height: clamp(340px, 62vh, 660px);
+            min-height: 340px;
+            width: 100%;
+            max-width: 100%;
+            overflow: auto;
+            display: block;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        #pdfcrop-zoom-wrap { width: fit-content; height: fit-content; max-width: none; transform-origin: top left; }
+        #pdfcrop-sel { position: absolute; border: 2px solid #7c3aed; box-sizing: border-box; cursor: move; touch-action: none; z-index: 1; }
+        .pdfcrop-dim { position: absolute; background: rgba(15, 23, 42, 0.5); pointer-events: none; z-index: 0; }
+        .pdfcrop-handle { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; box-sizing: border-box; background: #ffffff; border: 2px solid #7c3aed; border-radius: 4px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); z-index: 2; touch-action: none; }
+        .pdfcrop-handle:hover { background: #7c3aed; }
+        .pdfcrop-ratio-wrap { width: 124px; min-width: 124px; flex: 0 0 124px; }
+        .pdfcrop-ratio-select { width: 100%; min-width: 0; height: 42px; padding-left: 12px !important; padding-right: 42px !important; font-size: 14px !important; line-height: 1.2; }
+        .neu-select-wrap::after { right: 13px; font-size: 10px; }
+        .neu-select { padding-right: 2.75rem; }
+        #pdfcrop-prev, #pdfcrop-next {
+            width: 40px; height: 40px; min-width: 40px; min-height: 40px;
+            flex: 0 0 40px; padding: 0; line-height: 1;
+        }
+        #pdfcrop-zoom-slider {
+            width: 100%; min-width: 0; flex: 1 1 auto;
+            height: 12px; margin: 0;
+            accent-color: #7c3aed;
+        }
+        #pdfcrop-zoom-label {
+            display: inline-flex; align-items: center; justify-content: flex-end;
+            width: 44px; min-width: 44px; flex: 0 0 44px;
+            font-size: 12px; line-height: 1.2; white-space: nowrap;
+        }
+        @media (max-width: 480px) {
+            #pdfcrop-workspace > .neu-inset { padding: 12px; }
+            #pdfcrop-workspace .pdfcrop-top-row,
+            #pdfcrop-workspace .pdfcrop-bottom-row { align-items: center; }
+            #pdfcrop-workspace .pdfcrop-zoom-row { width: 100%; gap: 8px; }
+            #pdfcrop-stage { height: min(58vh, 520px); min-height: 320px; padding: 8px; }
+            .pdfcrop-handle { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+        }
+
+        /* FINAL MOBILE COMPACT LAYOUT + PREVENT ACCIDENTAL TEXT SELECTION */
+        html, body, body * {
+            -webkit-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none;
+        }
+        input, textarea, select, [contenteditable="true"], [contenteditable=""] {
+            -webkit-user-select: text !important;
+            user-select: text !important;
+            -webkit-touch-callout: default;
+        }
+        .tab-content.neu-panel { padding: clamp(14px, 2.6vw, 26px) !important; border-radius: 24px; }
+        .tab-content h2 { font-size: clamp(1.15rem, 2.7vw, 1.5rem) !important; margin-bottom: 1rem !important; line-height: 1.25; }
+        .neu-icon-badge { width: 62px; height: 62px; border-radius: 18px; margin-bottom: .75rem; }
+        .drop-zone { padding: clamp(22px, 4vw, 42px) 14px !important; border-radius: 20px; }
+        .drop-zone h3 { font-size: 1rem !important; }
+        .drop-zone p { font-size: .72rem !important; }
+        .tab-btn { padding: .5rem .8rem !important; font-size: .72rem !important; }
+        #tabsSlider .grid { column-gap: .55rem !important; row-gap: .55rem !important; }
+        .neu-inset { border-radius: 16px; }
+        .neu-btn, .neu-btn-primary { min-height: 38px; }
+        main { padding-top: 6.2rem !important; padding-bottom: 2.5rem !important; }
+        #pdfcrop-workspace .neu-inset { padding: 12px !important; }
+        #pdfcrop-stage { height: clamp(300px, 55vh, 620px); min-height: 300px; }
+        #pdfcrop-zoom-row { width: 100%; }
+        #pdftxt-scroll-container { min-height: 300px; }
+        #pdftxt-inspector { padding: 14px !important; }
+        @media (min-width: 640px) {
+            .tab-content.neu-panel { padding: 22px !important; }
+        }
+        @media (max-width: 420px) {
+            header.neu-header { padding-left: 12px !important; padding-right: 12px !important; }
+            header.neu-header > div { gap: .55rem !important; }
+            header.neu-header h1 { font-size: 1.35rem !important; }
+            header.neu-header button { width: 38px; height: 38px; }
+            #pdfcrop-workspace .pdfcrop-top-row { gap: 8px; }
+            #pdfcrop-ratio { max-width: 124px; }
+        }
+
     </style>
 </head>
 <body class="flex flex-col relative selection:bg-brand-500 selection:text-white">
@@ -520,19 +599,17 @@
     <!-- NEUMORPHISM FIXED HEADER -->
     <header class="neu-header fixed top-0 left-0 right-0 h-20 z-50 flex items-center justify-between px-4 sm:px-8">
         <div class="flex items-center gap-3">
+            <!-- Clear All Data (far left) -->
+            <button onclick="clearAllAppData()" title="Clear All Data" aria-label="Clear all data" class="neu-btn w-11 h-11 flex items-center justify-center rounded-full text-red-500">
+                <i class="fa-solid fa-trash-can text-lg"></i>
+            </button>
             <h1 class="text-2xl sm:text-3xl tracking-widest font-stylish font-extrabold text-slate-700 dark:text-slate-100">
-                AEX<span class="text-brand-500 dark:text-brand-400">TOOLS</span>
+                AEX
             </h1>
         </div>
 
-        <!-- Right Header Action Items: CAMERA IS LEFT OF DAY/NIGHT ICON -->
+        <!-- Header actions -->
         <div class="flex items-center gap-3">
-            <!-- Real Time Camera (Left of Theme Button) -->
-            <button onclick="toggleRealCamera()" title="Open Fullscreen Camera" class="neu-btn px-3.5 h-11 flex items-center gap-2 rounded-full text-brand-500 dark:text-brand-400 font-bold">
-                <i class="fa-solid fa-camera text-base"></i>
-                <span class="text-xs font-bold hidden sm:inline">Camera</span>
-            </button>
-
             <!-- Day and Night Mode Icon -->
             <button onclick="toggleTheme()" title="Toggle Theme" class="neu-btn w-11 h-11 flex items-center justify-center rounded-full text-brand-500 dark:text-brand-400">
                 <i id="sunIcon" class="fa-solid fa-sun hidden text-lg"></i>
@@ -545,45 +622,6 @@
             </button>
         </div>
     </header>
-
-    <!-- FULLSCREEN CAMERA WINDOW OVERLAY -->
-    <div id="realCameraModal" class="fixed inset-0 z-[200] hidden bg-black flex flex-col justify-between items-center transition-all duration-300">
-        <!-- Top Control Bar -->
-        <div class="w-full p-4 sm:p-6 flex justify-between items-center z-20 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
-            <div class="flex items-center gap-2 text-white font-bold text-sm">
-                <span class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
-                <span id="cameraModeLabel">Front Camera</span>
-            </div>
-            
-            <button onclick="stopRealCamera()" title="Minimize Camera" class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center text-xl hover:bg-white/30 active:scale-95 transition-all">
-                <i class="fa-solid fa-compress"></i>
-            </button>
-        </div>
-
-        <!-- Camera Live Viewfinder -->
-        <div class="relative w-full h-full flex-grow flex items-center justify-center overflow-hidden">
-            <video id="cameraFeed" autoplay playsinline muted class="w-full h-full object-cover mirror-view"></video>
-            <div id="cameraPlaceholder" class="hidden absolute inset-0 text-white text-center flex flex-col items-center justify-center p-6 bg-slate-900">
-                <i class="fa-solid fa-video-slash text-4xl mb-3 text-red-400"></i>
-                <p class="text-sm font-semibold">Camera access blocked or unavailable.</p>
-            </div>
-        </div>
-
-        <!-- Bottom Controls Bar -->
-        <div class="w-full p-6 sm:p-8 flex justify-around items-center z-20 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
-            <button onclick="switchCameraMode()" title="Switch Front/Back Camera" class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-md text-white flex flex-col items-center justify-center hover:bg-white/30 active:scale-90 transition-all">
-                <i class="fa-solid fa-camera-rotate text-xl"></i>
-            </button>
-
-            <button onclick="captureCameraPhoto()" title="Take Photo" class="w-20 h-20 rounded-full border-4 border-white p-1 flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
-                <div class="w-full h-full bg-white rounded-full shadow-lg"></div>
-            </button>
-
-            <button onclick="stopRealCamera()" title="Minimize" class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/30 active:scale-90 transition-all">
-                <i class="fa-solid fa-xmark text-2xl"></i>
-            </button>
-        </div>
-    </div>
 
     <!-- NEUMORPHISM TABS SLIDER MENU -->
     <div id="tabsSlider" class="neu-slider-bar fixed top-20 left-0 right-0 z-40 tabs-closed">
@@ -609,6 +647,9 @@
                 </button>
                 <button class="tab-btn px-5 py-2.5 rounded-full flex items-center justify-center gap-2 text-sm font-bold" data-target="tab-img-crop">
                     <i class="fa-solid fa-crop-simple"></i> Cropper
+                </button>
+                <button class="tab-btn px-5 py-2.5 rounded-full flex items-center justify-center gap-2 text-sm font-bold" data-target="tab-pdf-crop">
+                    <i class="fa-solid fa-crop-simple"></i> PDF Cropper
                 </button>
                 <button class="tab-btn px-5 py-2.5 rounded-full flex items-center justify-center gap-2 text-sm font-bold" data-target="tab-img-curve">
                     <i class="fa-solid fa-circle-notch"></i> Round Corners
@@ -642,6 +683,9 @@
                 </button>
                 <button class="tab-btn px-5 py-2.5 rounded-full flex items-center justify-center gap-2 text-sm font-bold" data-url="https://aexsaoud.github.io/qr/">
                     <i class="fa-solid fa-qrcode"></i> QR Code
+                </button>
+                <button class="tab-btn px-5 py-2.5 rounded-full flex items-center justify-center gap-2 text-sm font-bold" data-url="https://aexsaoud.github.io/vcf/">
+                    <i class="fa-solid fa-address-book"></i> VCF Convert
                 </button>
             </div>
         </div>
@@ -947,6 +991,64 @@
             </div>
         </div>
 
+        <!-- TOOL 7B: PDF CROPPER -->
+        <div id="tab-pdf-crop" class="tab-content hidden neu-panel p-6 sm:p-9 w-full">
+            <h2 class="text-2xl font-bold text-slate-700 dark:text-slate-100 mb-6 font-stylish text-center">
+                <i class="fa-solid fa-crop-simple text-brand-500 dark:text-brand-400 mr-2"></i>PDF Cropper
+            </h2>
+            <input type="file" id="pdfcrop-input" class="hidden" accept="application/pdf">
+            <div id="pdfcrop-init-ui" class="drop-zone p-12 sm:p-16 text-center cursor-pointer" onclick="document.getElementById('pdfcrop-input').click()">
+                <div class="neu-icon-badge">
+                    <i class="fa-regular fa-file-pdf text-4xl text-brand-500 dark:text-brand-400"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-700 dark:text-slate-100">Select PDF</h3>
+            </div>
+            <div id="pdfcrop-workspace" class="hidden">
+                <div class="neu-inset p-4 sm:p-5 mb-5 flex flex-col gap-4">
+                    <div class="pdfcrop-top-row flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button id="pdfcrop-prev" title="Previous page" class="neu-btn w-10 h-10 rounded-full text-brand-500 dark:text-brand-400 flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+                            <span id="pdfcrop-page-label" class="text-sm font-bold text-slate-700 dark:text-slate-200 min-w-[96px] text-center">Page 1 / 1</span>
+                            <button id="pdfcrop-next" title="Next page" class="neu-btn w-10 h-10 rounded-full text-brand-500 dark:text-brand-400 flex items-center justify-center"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <div class="neu-select-wrap pdfcrop-ratio-wrap">
+                            <select id="pdfcrop-ratio" class="neu-select pdfcrop-ratio-select font-bold">
+                                <option value="NaN">Free</option>
+                                <option value="1">1:1</option>
+                                <option value="1.3333333333">4:3</option>
+                                <option value="0.75">3:4</option>
+                                <option value="0.7071067812">A4</option>
+                                <option value="1.7777777778">16:9</option>
+                                <option value="0.5625">9:16</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="pdfcrop-bottom-row flex flex-wrap items-center justify-between gap-3">
+                        <div class="pdfcrop-zoom-row flex items-center gap-3 min-w-0 w-full">
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0">Zoom</span>
+                            <input type="range" id="pdfcrop-zoom-slider" min="50" max="300" step="5" value="100" aria-label="PDF zoom" class="w-full">
+                            <span id="pdfcrop-zoom-label" class="text-xs font-bold text-slate-700 dark:text-slate-200 min-w-[44px] text-right">100%</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="pdfcrop-stage" class="neu-stage relative p-3">
+                    <div id="pdfcrop-zoom-wrap" style="margin: 0 auto; width: fit-content; height: fit-content; position: relative; flex-shrink: 0;">
+                        <div id="pdfcrop-page-wrap" class="relative bg-white shadow-lg">
+                            <canvas id="pdfcrop-canvas" class="block"></canvas>
+                            <div id="pdfcrop-sel"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-5">
+                    <span id="pdfcrop-readout" class="text-sm font-bold text-slate-600 dark:text-slate-300">Selection: 80.0% &times; 80.0%</span>
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <button onclick="document.getElementById('pdfcrop-input').click()" class="flex-1 sm:flex-none px-6 py-3.5 neu-btn rounded-full font-bold text-sm">Change</button>
+                        <button id="pdfcrop-download" class="flex-1 sm:flex-none px-8 py-3.5 neu-btn-primary rounded-full font-bold text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-crop"></i> Crop PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- TOOL 8: ROUND CORNERS -->
         <div id="tab-img-curve" class="tab-content hidden neu-panel p-6 sm:p-9 w-full">
             <h2 class="text-2xl font-bold text-slate-700 dark:text-slate-100 mb-6 font-stylish text-center">
@@ -988,16 +1090,12 @@
             <input type="file" id="meta-input" class="hidden" accept="image/jpeg">
             <div id="meta-init-ui" class="drop-zone p-12 sm:p-16 text-center cursor-pointer" onclick="document.getElementById('meta-input').click()">
                 <div class="neu-icon-badge">
-                    <i class="fa-solid fa-camera-retro text-4xl text-brand-500 dark:text-brand-400"></i>
+                    <i class="fa-solid fa-tags text-4xl text-brand-500 dark:text-brand-400"></i>
                 </div>
                 <h3 class="text-xl font-bold text-slate-700 dark:text-slate-100">Select JPEG Image</h3>
             </div>
-            <div id="meta-workspace" class="hidden flex flex-col lg:flex-row gap-6">
-                <div class="w-full lg:w-1/2 neu-stage overflow-hidden min-h-[350px] flex items-center justify-center p-5">
-                    <img id="meta-preview" class="max-w-full max-h-[450px] object-contain rounded-xl shadow-md" src="">
-                </div>
-                
-                <div class="w-full lg:w-1/2 flex flex-col gap-5">
+            <div id="meta-workspace" class="hidden flex flex-col gap-5">
+                <div class="w-full flex flex-col gap-5">
                     <div class="neu-inset p-6 flex-grow flex flex-col gap-4">
                         <h3 class="font-bold text-slate-700 dark:text-slate-100 text-base mb-1 flex items-center">
                             <i class="fa-solid fa-sliders mr-2 text-brand-500 dark:text-brand-400"></i>EXIF Tags Editor
@@ -1046,11 +1144,8 @@
                 </div>
                 <h3 class="text-xl font-bold text-slate-700 dark:text-slate-100">Select Image</h3>
             </div>
-            <div id="img-conv-workspace" class="hidden flex flex-col lg:flex-row gap-6 mt-4">
-                <div class="w-full lg:w-2/3 neu-stage overflow-hidden min-h-[400px] flex items-center justify-center p-5">
-                    <img id="img-conv-preview" src="" class="max-w-full max-h-[500px] object-contain rounded-xl shadow-md">
-                </div>
-                <div class="w-full lg:w-1/3 flex flex-col gap-5">
+            <div id="img-conv-workspace" class="hidden flex flex-col gap-5 mt-4">
+                <div class="w-full flex flex-col gap-5">
                     <div class="neu-inset p-6 flex-grow">
                         <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-3 uppercase tracking-wide">Target Format</label>
                         <div class="neu-select-wrap mb-3">
@@ -1545,6 +1640,7 @@
                                     <div class="neu-select-wrap">
                                         <select id="pdftxt-font-family" class="w-full py-2 px-3 neu-select font-bold text-xs" disabled>
                                             <option value="Helvetica">Helvetica (Sans)</option>
+                                            <option value="NotoSansDevanagari">Noto Sans Devanagari (Hindi)</option>
                                             <option value="HelveticaBold">Helvetica Bold</option>
                                             <option value="HelveticaOblique">Helvetica Italic</option>
                                             <option value="HelveticaBoldOblique">Helvetica Bold Italic</option>
@@ -1633,6 +1729,7 @@
 
     <!-- JS Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/piexifjs/1.0.6/piexif.min.js"></script>
@@ -1641,17 +1738,12 @@
     <script>
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-        // --- SERVICE WORKER REGISTRATION (Enable WebAPK Installation on GitHub Pages) ---
-        if ('serviceWorker' in navigator) {
-            const swCode = `
-                self.addEventListener('install', (e) => self.skipWaiting());
-                self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-                self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
-            `;
-            const blob = new Blob([swCode], { type: 'text/javascript' });
-            const swUrl = URL.createObjectURL(blob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
-        }
+        // Prevent accidental tap-copy of page labels. Text fields remain fully editable/copyable.
+        document.addEventListener('copy', (event) => {
+            const active = document.activeElement;
+            const editable = active && (active.matches('input, textarea, select') || active.isContentEditable);
+            if (!editable) event.preventDefault();
+        });
 
         // --- THEME (ALWAYS STARTS IN LIGHT MODE BY DEFAULT WITH ZERO FLICKER) ---
         window.isDarkMode = false;
@@ -1678,81 +1770,6 @@
                 document.body.classList.add('theme-ready');
             });
         });
-
-        // --- REAL TIME FULLSCREEN CAMERA & PHOTO CAPTURE FEATURE ---
-        let cameraStream = null;
-        let currentFacingMode = 'user';
-
-        async function startCameraStream() {
-            const video = document.getElementById('cameraFeed');
-            const placeholder = document.getElementById('cameraPlaceholder');
-            const label = document.getElementById('cameraModeLabel');
-
-            if (cameraStream) {
-                cameraStream.getTracks().forEach(track => track.stop());
-            }
-
-            try {
-                cameraStream = await navigator.mediaDevices.getUserMedia({ 
-                    video: { facingMode: currentFacingMode, width: { ideal: 1920 }, height: { ideal: 1080 } }, 
-                    audio: false 
-                });
-                video.srcObject = cameraStream;
-                placeholder.classList.add('hidden');
-
-                if (currentFacingMode === 'user') {
-                    video.classList.add('mirror-view');
-                    label.textContent = "Front Camera (Mirror)";
-                } else {
-                    video.classList.remove('mirror-view');
-                    label.textContent = "Back Camera";
-                }
-            } catch (err) {
-                placeholder.classList.remove('hidden');
-            }
-        }
-
-        async function toggleRealCamera() {
-            const modal = document.getElementById('realCameraModal');
-            modal.classList.remove('hidden');
-            await startCameraStream();
-        }
-
-        async function switchCameraMode() {
-            currentFacingMode = (currentFacingMode === 'user') ? 'environment' : 'user';
-            await startCameraStream();
-        }
-
-        function captureCameraPhoto() {
-            const video = document.getElementById('cameraFeed');
-            if (!video || !cameraStream) return;
-
-            globalCanvas.width = video.videoWidth || 1280;
-            globalCanvas.height = video.videoHeight || 720;
-
-            globalCtx.save();
-            if (currentFacingMode === 'user') {
-                globalCtx.translate(globalCanvas.width, 0);
-                globalCtx.scale(-1, 1);
-            }
-            globalCtx.drawImage(video, 0, 0, globalCanvas.width, globalCanvas.height);
-            globalCtx.restore();
-
-            const capturedDataUrl = globalCanvas.toDataURL('image/jpeg', 0.95);
-            triggerDownload(capturedDataUrl, generate10DigitName("jpg"));
-            showToast("Photo captured & saved!");
-        }
-
-        function stopRealCamera() {
-            const modal = document.getElementById('realCameraModal');
-            const video = document.getElementById('cameraFeed');
-            if (cameraStream) {
-                cameraStream.getTracks().forEach(track => track.stop());
-                cameraStream = null;
-            }
-            video.srcObject = null;
-            modal.classList.add('hidden');
-        }
 
         // --- TABS TOGGLE ---
         let isTabsOpen = false;
@@ -1821,8 +1838,11 @@
         const triggerDownload = (blobOrUrl, filename) => {
             const a = document.createElement('a'); a.download = filename;
             if (typeof blobOrUrl === 'string') { a.href = blobOrUrl; } 
-            else { const url = URL.createObjectURL(blobOrUrl); a.href = url; setTimeout(() => URL.revokeObjectURL(url), 1000); }
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            else { const url = URL.createObjectURL(blobOrUrl); a.href = url; setTimeout(() => URL.revokeObjectURL(url), 60000); }
+            a.style.position = 'fixed'; a.style.left = '-9999px';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { if (a.isConnected) a.remove(); }, 1500);
         };
 
         const globalCanvas = document.getElementById('hidden-canvas');
@@ -1921,23 +1941,43 @@
         compSlider.addEventListener('change', () => { if(compressMode === 'quality') recompressAll(); });
 
         async function handleBatchFiles(files) {
-            if (!files.length) return;
-            compDropZone.classList.add('hidden'); compWorkspace.classList.remove('hidden');
-            for (let i = 0; i < files.length; i++) {
-                const file = files[i]; if (!file.type.match(/image.*/)) continue;
-                const id = 'img_' + Math.random().toString(36).substr(2, 9), reader = new FileReader();
-                reader.onload = (e) => {
-                    const dataUrl = e.target.result;
-                    const imgObj = new Image();
-                    imgObj.onload = async () => {
-                        const item = { id, file, name: file.name, origSize: file.size, imgObj, compressedDataUrl: null, format: file.type, originalDataUrl: dataUrl };
-                        batchFiles.push(item); createGalleryItemUI(id, dataUrl, file.size);
-                        await compressSingle(item);
-                    }; imgObj.src = dataUrl;
-                }; reader.readAsDataURL(file);
+            if (!files || !files.length) return;
+            const selectedFiles = Array.from(files);
+            compDropZone.classList.add('hidden');
+            compWorkspace.classList.remove('hidden');
+            compInput.value = '';
+
+            // Process one image at a time: the app shares a single working canvas.
+            for (const file of selectedFiles) {
+                if (!file.type || !file.type.match(/^image\//i)) continue;
+                try {
+                    const dataUrl = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.onerror = () => reject(reader.error || new Error('Image read failed'));
+                        reader.readAsDataURL(file);
+                    });
+                    const imgObj = await new Promise((resolve, reject) => {
+                        const image = new Image();
+                        image.onload = () => resolve(image);
+                        image.onerror = () => reject(new Error('Image decode failed'));
+                        image.src = dataUrl;
+                    });
+                    const id = 'img_' + Math.random().toString(36).slice(2, 11);
+                    const item = {
+                        id, file, name: file.name, origSize: file.size, imgObj,
+                        compressedDataUrl: null, format: file.type, originalDataUrl: dataUrl
+                    };
+                    batchFiles.push(item);
+                    createGalleryItemUI(id, dataUrl, file.size);
+                    await compressSingle(item);
+                    await yieldThread();
+                } catch (err) {
+                    showToast(`Could not process ${file.name}`, 'error');
+                }
             }
         }
-        
+
         function createGalleryItemUI(id, src, origSize) {
             const div = document.createElement('div');
             div.id = `card-${id}`;
@@ -1956,45 +1996,91 @@
         }
         
         window.removeBatchItem = function(id) {
-            batchFiles = batchFiles.filter(item => item.id !== id); document.getElementById(`card-${id}`).remove();
+            batchFiles = batchFiles.filter(item => item.id !== id);
+            const card = document.getElementById(`card-${id}`);
+            if (card) card.remove();
             if(batchFiles.length === 0) { compWorkspace.classList.add('hidden'); compDropZone.classList.remove('hidden'); compInput.value = ''; }
         }
 
+        let recompressBusy = false, recompressQueued = false;
         async function recompressAll() {
-            if(compressMode === 'size' && isNaN(parseInt(compTargetKb.value))) return;
-            for (let item of batchFiles) await compressSingle(item); 
+            if(compressMode === 'size' && (!Number.isFinite(parseInt(compTargetKb.value, 10)) || parseInt(compTargetKb.value, 10) <= 0)) return;
+            if (recompressBusy) { recompressQueued = true; return; }
+            recompressBusy = true;
+            try {
+                do {
+                    recompressQueued = false;
+                    for (const item of [...batchFiles]) {
+                        if (batchFiles.some(current => current.id === item.id)) await compressSingle(item);
+                        await yieldThread();
+                    }
+                } while (recompressQueued);
+            } finally {
+                recompressBusy = false;
+            }
         }
 
         async function compressSingle(item) {
-            const l = document.getElementById(`loader-${item.id}`); if(l) l.classList.remove('hidden'); await yieldThread();
-            let newData = '', tMime = item.format === 'image/png' ? 'image/jpeg' : item.format, tKb = parseInt(compTargetKb.value);
-            
-            const gen = (sc, qu) => {
-                globalCanvas.width = Math.max(1, item.imgObj.width * sc); globalCanvas.height = Math.max(1, item.imgObj.height * sc);
-                globalCtx.clearRect(0,0,globalCanvas.width,globalCanvas.height); 
-                if(tMime==='image/jpeg'){ globalCtx.fillStyle='#FFF'; globalCtx.fillRect(0,0,globalCanvas.width,globalCanvas.height); }
-                globalCtx.drawImage(item.imgObj,0,0,globalCanvas.width,globalCanvas.height);
-                let d = globalCanvas.toDataURL(tMime, qu);
-                return transferExif(item.originalDataUrl, d, tMime); 
-            };
+            const l = document.getElementById(`loader-${item.id}`);
+            if(l) l.classList.remove('hidden');
+            await yieldThread();
+            try {
+                let newData = '';
+                const tMime = item.format === 'image/png' ? 'image/jpeg' : item.format;
+                const tKb = parseInt(compTargetKb.value, 10);
+                const gen = (sc, qu) => {
+                    globalCanvas.width = Math.max(1, Math.round(item.imgObj.width * sc));
+                    globalCanvas.height = Math.max(1, Math.round(item.imgObj.height * sc));
+                    globalCtx.setTransform(1, 0, 0, 1, 0, 0);
+                    globalCtx.filter = 'none';
+                    globalCtx.clearRect(0, 0, globalCanvas.width, globalCanvas.height);
+                    if (tMime === 'image/jpeg') {
+                        globalCtx.fillStyle = '#FFF';
+                        globalCtx.fillRect(0, 0, globalCanvas.width, globalCanvas.height);
+                    }
+                    globalCtx.drawImage(item.imgObj, 0, 0, globalCanvas.width, globalCanvas.height);
+                    return globalCanvas.toDataURL(tMime, qu);
+                };
 
-            if(compressMode==='quality'){
-                let q = parseInt(compSlider.value); 
-                newData = (q===100 && tMime===item.format) ? item.originalDataUrl : gen(1.0, q/100);
-            } else {
-                let tb = tKb * 1024; if(item.origSize<=tb) newData = item.originalDataUrl;
-                else {
-                    let sc=1.0, b='', tUrl=gen(sc,0.1), tSz=getBase64FileSize(tUrl);
-                    while(tSz>tb && sc>0.1){ sc-=0.1; tUrl=gen(sc,0.1); tSz=getBase64FileSize(tUrl); }
-                    let min=0.1, max=1.0;
-                    for(let i=0; i<8; i++){ let m=(min+max)/2, cUrl=gen(sc,m), cSz=getBase64FileSize(cUrl); if(cSz<=tb){b=cUrl; min=m;}else max=m; }
-                    newData = b || tUrl;
+                if (compressMode === 'quality') {
+                    const q = parseInt(compSlider.value, 10);
+                    newData = (q === 100 && tMime === item.format)
+                        ? item.originalDataUrl
+                        : transferExif(item.originalDataUrl, gen(1, q / 100), tMime);
+                } else {
+                    const targetBytes = tKb * 1024;
+                    if (item.origSize <= targetBytes) {
+                        newData = item.originalDataUrl;
+                    } else {
+                        let scale = 1, best = '', candidate = gen(scale, 0.1);
+                        let candidateSize = getBase64FileSize(candidate);
+                        while (candidateSize > targetBytes && scale > 0.1) {
+                            scale = Math.max(0.1, scale - 0.1);
+                            candidate = gen(scale, 0.1);
+                            candidateSize = getBase64FileSize(candidate);
+                            await yieldThread();
+                        }
+                        let low = 0.1, high = 1;
+                        for (let i = 0; i < 7; i++) {
+                            const mid = (low + high) / 2;
+                            const trial = gen(scale, mid);
+                            if (getBase64FileSize(trial) <= targetBytes) { best = trial; low = mid; }
+                            else high = mid;
+                            if (i % 2 === 1) await yieldThread();
+                        }
+                        newData = transferExif(item.originalDataUrl, best || candidate, tMime);
+                    }
                 }
+                item.compressedDataUrl = newData;
+                const sizeLabel = document.getElementById(`new-${item.id}`);
+                const preview = document.getElementById(`preview-${item.id}`);
+                if (sizeLabel) sizeLabel.textContent = formatBytes(getBase64FileSize(newData));
+                if (preview) preview.src = newData;
+            } catch (err) {
+                showToast(`Could not compress ${item.name}`, 'error');
+            } finally {
+                if(l) l.classList.add('hidden');
             }
-            item.compressedDataUrl = newData; 
-            document.getElementById(`new-${item.id}`).textContent = formatBytes(getBase64FileSize(newData)); 
-            document.getElementById(`preview-${item.id}`).src = newData;
-            if(l) l.classList.add('hidden');
         }
 
         compDownloadAllBtn.addEventListener('click', () => {
@@ -2172,14 +2258,24 @@
                             <img src="${globalCanvas.toDataURL()}" class="max-w-full max-h-full object-contain rounded" />
                         </div>
                         <span class="font-bold text-slate-600 dark:text-slate-300 text-xs neu-badge pointer-events-none"><span class="pg-num">${i}</span></span>
-                        <div class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-7 h-7 flex items-center justify-center hidden delete-icon shadow-md z-10"><i class="fa-solid fa-trash text-xs"></i></div>
+                        <button type="button" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center delete-icon shadow-md z-20" aria-label="Delete this page" title="Delete page"><i class="fa-solid fa-trash text-xs"></i></button>
                         <div class="absolute inset-0 bg-red-500/15 rounded-[20px] hidden deleted-overlay border-2 border-red-500/70 z-0 pointer-events-none"></div>
                     `;
-                    
-                    div.addEventListener('click', function() {
-                        this.classList.toggle('deleted');
-                        this.querySelector('.deleted-overlay').classList.toggle('hidden');
-                        this.querySelector('.delete-icon').classList.toggle('hidden');
+                    const togglePageDeleted = function(item) {
+                        const deleted = item.classList.toggle('deleted');
+                        item.querySelector('.deleted-overlay').classList.toggle('hidden', !deleted);
+                        const deleteBtn = item.querySelector('.delete-icon');
+                        deleteBtn.innerHTML = deleted ? '<i class="fa-solid fa-rotate-left text-xs"></i>' : '<i class="fa-solid fa-trash text-xs"></i>';
+                        deleteBtn.title = deleted ? 'Restore page' : 'Delete page';
+                        deleteBtn.setAttribute('aria-label', deleteBtn.title);
+                    };
+                    div.addEventListener('click', function(e) {
+                        if (e.target.closest('.delete-icon')) return;
+                        togglePageDeleted(this);
+                    });
+                    div.querySelector('.delete-icon').addEventListener('click', function(e) {
+                        e.preventDefault(); e.stopPropagation();
+                        togglePageDeleted(div);
                     });
                     div.addEventListener('dragstart', function() { draggedItem = this; setTimeout(() => this.classList.add('dragging'), 0); });
                     div.addEventListener('dragend', function() { this.classList.remove('dragging'); draggedItem = null; updatePageNumbers(); });
@@ -2219,10 +2315,11 @@
                 copiedPages.forEach(p => newPdf.addPage(p));
                 
                 const pdfBytes = await newPdf.save();
-                orgFinalBlob = new Blob([pdfBytes], {type: "application/pdf"}); 
-                
-                orgResultBox.classList.remove('hidden'); 
-                showToast('Success! Click Download.');
+                orgFinalBlob = new Blob([pdfBytes], {type: "application/pdf"});
+                orgResultBox.classList.remove('hidden');
+                // Start the download immediately after the user presses Apply Changes.
+                triggerDownload(orgFinalBlob, generate10DigitName('pdf'));
+                showToast('Updated PDF is ready and downloading.');
             } catch (err) { showToast(err.message, 'error'); }
             toggleLoader(false);
         });
@@ -2230,7 +2327,7 @@
         orgDownloadBtn.addEventListener('click', () => {
             if(orgFinalBlob) {
                 triggerDownload(orgFinalBlob, generate10DigitName("pdf"));
-                showToast("PDF downloaded successfully!");
+                showToast("PDF download started successfully!");
             } else {
                 showToast("Please Apply Changes First", "error");
             }
@@ -2340,6 +2437,276 @@
         });
 
         // ======================================================================
+        // TOOL 7B: PDF CROPPER (PDF.JS PREVIEW + PDF-LIB CROP BOX)
+        // ======================================================================
+        const pdfcropInput = document.getElementById('pdfcrop-input'), pdfcropInitUI = document.getElementById('pdfcrop-init-ui'), pdfcropWorkspace = document.getElementById('pdfcrop-workspace');
+        const pdfcropStage = document.getElementById('pdfcrop-stage'), pdfcropZoomWrap = document.getElementById('pdfcrop-zoom-wrap'), pdfcropPageWrap = document.getElementById('pdfcrop-page-wrap');
+        const pdfcropCanvas = document.getElementById('pdfcrop-canvas'), pdfcropSel = document.getElementById('pdfcrop-sel');
+        const pdfcropPrevBtn = document.getElementById('pdfcrop-prev'), pdfcropNextBtn = document.getElementById('pdfcrop-next'), pdfcropPageLabel = document.getElementById('pdfcrop-page-label');
+        const pdfcropRatioSelect = document.getElementById('pdfcrop-ratio'), pdfcropZoomSlider = document.getElementById('pdfcrop-zoom-slider'), pdfcropZoomLabel = document.getElementById('pdfcrop-zoom-label');
+        const pdfcropReadout = document.getElementById('pdfcrop-readout'), pdfcropDownloadBtn = document.getElementById('pdfcrop-download');
+        const PDFCROP_MIN = 0.02;
+        let pdfcropBytes = null, pdfcropDoc = null, pdfcropPageNum = 1, pdfcropNumPages = 1;
+        let pdfcropZoom = 100, pdfcropFitScale = 1, pdfcropPageW = 612, pdfcropPageH = 792;
+        let pdfcropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 }, pdfcropRenderTask = null, pdfcropRenderToken = 0, pdfcropDrag = null;
+
+        const pdfcropClamp = (v, lo, hi) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+
+        // Dimmed area outside the selection (4 panels) + 8 resize handles
+        const pdfcropDims = ['top', 'bottom', 'left', 'right'].map(k => {
+            const d = document.createElement('div'); d.className = 'pdfcrop-dim'; d.dataset.dim = k;
+            pdfcropPageWrap.insertBefore(d, pdfcropSel); return d;
+        });
+        const PDFCROP_HANDLES = {
+            nw: ['0%', '0%', 'nwse-resize'], n: ['50%', '0%', 'ns-resize'], ne: ['100%', '0%', 'nesw-resize'], e: ['100%', '50%', 'ew-resize'],
+            se: ['100%', '100%', 'nwse-resize'], s: ['50%', '100%', 'ns-resize'], sw: ['0%', '100%', 'nesw-resize'], w: ['0%', '50%', 'ew-resize']
+        };
+        Object.entries(PDFCROP_HANDLES).forEach(([key, [l, t, cur]]) => {
+            const h = document.createElement('div');
+            h.className = 'pdfcrop-handle'; h.dataset.handle = key;
+            h.style.left = l; h.style.top = t; h.style.cursor = cur;
+            pdfcropSel.appendChild(h);
+        });
+
+        // Aspect ratio helper: returns normalized height per normalized width (null = free)
+        function pdfcropFactor() {
+            const R = parseFloat(pdfcropRatioSelect.value);
+            return isNaN(R) ? null : pdfcropPageW / (R * pdfcropPageH);
+        }
+
+        function pdfcropApplyRatio() {
+            const a = pdfcropFactor(); if (a === null) return;
+            const r = pdfcropRect;
+            let w = Math.sqrt((r.w * r.h) / a);
+            w = Math.min(w, 1, 1 / a);
+            const h = a * w;
+            const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+            pdfcropRect = { x: pdfcropClamp(cx - w / 2, 0, 1 - w), y: pdfcropClamp(cy - h / 2, 0, 1 - h), w: w, h: h };
+        }
+
+        function pdfcropComputeRect(mode, o, dx, dy) {
+            const left = o.x, right = o.x + o.w, top = o.y, bottom = o.y + o.h;
+            if (mode === 'move') {
+                return { x: pdfcropClamp(left + dx, 0, 1 - o.w), y: pdfcropClamp(top + dy, 0, 1 - o.h), w: o.w, h: o.h };
+            }
+            const L = mode.includes('w'), R = mode.includes('e'), T = mode.includes('n'), B = mode.includes('s');
+            const a = pdfcropFactor();
+            let nl = left, nr = right, nt = top, nb = bottom;
+            if (a === null) {
+                if (L) nl = pdfcropClamp(left + dx, 0, right - PDFCROP_MIN);
+                if (R) nr = pdfcropClamp(right + dx, left + PDFCROP_MIN, 1);
+                if (T) nt = pdfcropClamp(top + dy, 0, bottom - PDFCROP_MIN);
+                if (B) nb = pdfcropClamp(bottom + dy, top + PDFCROP_MIN, 1);
+            } else {
+                const minW = Math.max(PDFCROP_MIN, PDFCROP_MIN / a);
+                if ((L || R) && (T || B)) {
+                    // corner: opposite corner is the anchor, ratio locked
+                    const ax = L ? right : left, ay = T ? bottom : top;
+                    const px = L ? left + dx : right + dx, py = T ? top + dy : bottom + dy;
+                    const maxW = Math.min(L ? ax : 1 - ax, (T ? ay : 1 - ay) / a);
+                    const w = pdfcropClamp(Math.max(Math.abs(px - ax), Math.abs(py - ay) / a), minW, maxW);
+                    const h = a * w;
+                    nl = L ? ax - w : ax; nr = L ? ax : ax + w;
+                    nt = T ? ay - h : ay; nb = T ? ay : ay + h;
+                } else if (L || R) {
+                    // horizontal edge: height follows width, centred vertically
+                    const ax = L ? right : left, cy = (top + bottom) / 2;
+                    const px = L ? left + dx : right + dx;
+                    const maxW = Math.min(L ? ax : 1 - ax, (2 * Math.min(cy, 1 - cy)) / a);
+                    const w = pdfcropClamp(Math.abs(px - ax), minW, maxW);
+                    const h = a * w;
+                    nl = L ? ax - w : ax; nr = L ? ax : ax + w;
+                    nt = cy - h / 2; nb = cy + h / 2;
+                } else {
+                    // vertical edge: width follows height, centred horizontally
+                    const ay = T ? bottom : top, cx = (left + right) / 2;
+                    const py = T ? top + dy : bottom + dy;
+                    const minH = Math.max(PDFCROP_MIN, PDFCROP_MIN * a);
+                    const maxH = Math.min(T ? ay : 1 - ay, a * 2 * Math.min(cx, 1 - cx));
+                    const h = pdfcropClamp(Math.abs(py - ay), minH, maxH);
+                    const w = h / a;
+                    nt = T ? ay - h : ay; nb = T ? ay : ay + h;
+                    nl = cx - w / 2; nr = cx + w / 2;
+                }
+            }
+            return { x: nl, y: nt, w: nr - nl, h: nb - nt };
+        }
+
+        function pdfcropUpdateOverlay() {
+            const r = pdfcropRect;
+            pdfcropSel.style.left = (r.x * 100) + '%'; pdfcropSel.style.top = (r.y * 100) + '%';
+            pdfcropSel.style.width = (r.w * 100) + '%'; pdfcropSel.style.height = (r.h * 100) + '%';
+            const [dTop, dBottom, dLeft, dRight] = pdfcropDims;
+            dTop.style.left = '0%'; dTop.style.top = '0%'; dTop.style.width = '100%'; dTop.style.height = (r.y * 100) + '%';
+            dBottom.style.left = '0%'; dBottom.style.top = ((r.y + r.h) * 100) + '%'; dBottom.style.width = '100%'; dBottom.style.height = ((1 - r.y - r.h) * 100) + '%';
+            dLeft.style.left = '0%'; dLeft.style.top = (r.y * 100) + '%'; dLeft.style.width = (r.x * 100) + '%'; dLeft.style.height = (r.h * 100) + '%';
+            dRight.style.left = ((r.x + r.w) * 100) + '%'; dRight.style.top = (r.y * 100) + '%'; dRight.style.width = ((1 - r.x - r.w) * 100) + '%'; dRight.style.height = (r.h * 100) + '%';
+            pdfcropReadout.textContent = `Selection: ${(r.w * 100).toFixed(1)}% × ${(r.h * 100).toFixed(1)}%`;
+            pdfcropPageLabel.textContent = `Page ${pdfcropPageNum} / ${pdfcropNumPages}`;
+            pdfcropPrevBtn.disabled = pdfcropPageNum <= 1;
+            pdfcropNextBtn.disabled = pdfcropPageNum >= pdfcropNumPages;
+        }
+
+        function pdfcropSetZoom(z) {
+            pdfcropZoom = Math.round(pdfcropClamp(z, 50, 400));
+            pdfcropZoomWrap.style.zoom = pdfcropZoom / 100;
+            pdfcropZoomSlider.value = pdfcropZoom;
+            pdfcropZoomLabel.textContent = pdfcropZoom + '%';
+        }
+
+        async function pdfcropRender() {
+            if (!pdfcropDoc) return;
+            const token = ++pdfcropRenderToken;
+
+            // Cancel the previous task before resizing/reusing its canvas.
+            const previousTask = pdfcropRenderTask;
+            pdfcropRenderTask = null;
+            if (previousTask) {
+                try { previousTask.cancel(); } catch (e) {}
+                try { await previousTask.promise; } catch (e) {}
+            }
+            if (token !== pdfcropRenderToken || !pdfcropDoc) return;
+
+            let page;
+            try { page = await pdfcropDoc.getPage(pdfcropPageNum); }
+            catch (err) { return; }
+            if (token !== pdfcropRenderToken) return;
+
+            const base = page.getViewport({ scale: 1 });
+            pdfcropPageW = base.width;
+            pdfcropPageH = base.height;
+            const availW = Math.max(pdfcropStage.clientWidth - 40, 180);
+            const availH = Math.max(pdfcropStage.clientHeight - 40, 220);
+            pdfcropFitScale = Math.min(availW / base.width, availH / base.height);
+
+            // Cap raster dimensions for mobile memory. Keep display size independent from pixel density.
+            const displayW = base.width * pdfcropFitScale;
+            const displayH = base.height * pdfcropFitScale;
+            const deviceScale = Math.min(window.devicePixelRatio || 1, 2);
+            const pixelCapScale = Math.sqrt(10000000 / Math.max(1, displayW * displayH));
+            const outputScale = Math.max(1, Math.min(deviceScale, pixelCapScale));
+            const viewport = page.getViewport({ scale: pdfcropFitScale * outputScale });
+
+            pdfcropCanvas.width = Math.max(1, Math.round(viewport.width));
+            pdfcropCanvas.height = Math.max(1, Math.round(viewport.height));
+            pdfcropCanvas.style.width = `${displayW}px`;
+            pdfcropCanvas.style.height = `${displayH}px`;
+            pdfcropPageWrap.style.width = `${displayW}px`;
+            pdfcropPageWrap.style.height = `${displayH}px`;
+
+            if (token !== pdfcropRenderToken) return;
+            const context = pdfcropCanvas.getContext('2d', { alpha: false });
+            const task = page.render({ canvasContext: context, viewport });
+            pdfcropRenderTask = task;
+            try {
+                await task.promise;
+            } catch (err) {
+                if (err && err.name !== 'RenderingCancelledException') showToast('Could not render this PDF page', 'error');
+                return;
+            } finally {
+                if (pdfcropRenderTask === task) pdfcropRenderTask = null;
+                try { page.cleanup(); } catch (e) {}
+            }
+            if (token !== pdfcropRenderToken) return;
+            pdfcropSetZoom(pdfcropZoom);
+            pdfcropUpdateOverlay();
+        }
+
+        // Pointer interaction: move, or resize from any of the 8 handles
+        pdfcropSel.addEventListener('pointerdown', (e) => {
+            const handle = e.target.closest('[data-handle]');
+            const mode = handle ? handle.dataset.handle : 'move';
+            e.preventDefault(); e.stopPropagation();
+            pdfcropSel.setPointerCapture(e.pointerId);
+            pdfcropDrag = { mode: mode, sx: e.clientX, sy: e.clientY, o: { ...pdfcropRect } };
+        });
+        pdfcropSel.addEventListener('pointermove', (e) => {
+            if (!pdfcropDrag) return;
+            const cr = pdfcropCanvas.getBoundingClientRect();
+            const dx = (e.clientX - pdfcropDrag.sx) / cr.width, dy = (e.clientY - pdfcropDrag.sy) / cr.height;
+            pdfcropRect = pdfcropComputeRect(pdfcropDrag.mode, pdfcropDrag.o, dx, dy);
+            pdfcropUpdateOverlay();
+        });
+        const pdfcropEndDrag = () => { pdfcropDrag = null; };
+        pdfcropSel.addEventListener('pointerup', pdfcropEndDrag);
+        pdfcropSel.addEventListener('pointercancel', pdfcropEndDrag);
+
+        pdfcropInput.addEventListener('change', async (e) => {
+            if (!e.target.files.length) return;
+            const file = e.target.files[0];
+            if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) { showToast('Please select a PDF file', 'error'); return; }
+            toggleLoader(true, 'Loading PDF...');
+            try {
+                pdfcropBytes = new Uint8Array(await file.arrayBuffer());
+                if (pdfcropRenderTask) {
+                    const activeTask = pdfcropRenderTask;
+                    pdfcropRenderTask = null;
+                    try { activeTask.cancel(); } catch (err) {}
+                    try { await activeTask.promise; } catch (err) {}
+                }
+                if (pdfcropDoc) { try { await pdfcropDoc.destroy(); } catch (err) {} }
+                pdfcropDoc = await pdfjsLib.getDocument({ data: pdfcropBytes.slice(0) }).promise;
+                pdfcropNumPages = pdfcropDoc.numPages; pdfcropPageNum = 1;
+                pdfcropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+                pdfcropInitUI.classList.add('hidden'); pdfcropWorkspace.classList.remove('hidden');
+                pdfcropSetZoom(100);
+                await pdfcropRender();
+                pdfcropApplyRatio(); pdfcropUpdateOverlay();
+            } catch (err) { showToast('Could not open this PDF', 'error'); }
+            toggleLoader(false);
+            e.target.value = '';
+        });
+
+        pdfcropRatioSelect.addEventListener('change', () => { pdfcropApplyRatio(); pdfcropUpdateOverlay(); });
+        pdfcropZoomSlider.addEventListener('input', (e) => pdfcropSetZoom(parseInt(e.target.value)));
+        pdfcropPrevBtn.addEventListener('click', () => {
+            if (pdfcropPageNum > 1) { pdfcropPageNum--; pdfcropRender(); }
+        });
+        pdfcropNextBtn.addEventListener('click', () => {
+            if (pdfcropPageNum < pdfcropNumPages) { pdfcropPageNum++; pdfcropRender(); }
+        });
+
+        let pdfcropResizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(pdfcropResizeTimer);
+            pdfcropResizeTimer = setTimeout(() => {
+                if (pdfcropDoc && !pdfcropWorkspace.classList.contains('hidden') && pdfcropStage.clientWidth > 0) pdfcropRender();
+            }, 240);
+        });
+
+        // Map a point in the displayed (rotated) page, top-left origin, to the unrotated page
+        function pdfcropToOriginal(u, v, rot) {
+            if (rot === 90) return [v, 1 - u];
+            if (rot === 180) return [1 - u, 1 - v];
+            if (rot === 270) return [1 - v, u];
+            return [u, v];
+        }
+
+        pdfcropDownloadBtn.addEventListener('click', async () => {
+            if (!pdfcropBytes) return;
+            toggleLoader(true, 'Cropping PDF...');
+            try {
+                const outDoc = await PDFLib.PDFDocument.load(pdfcropBytes.slice(0), { ignoreEncryption: true });
+                const r = pdfcropRect;
+                for (const pg of outDoc.getPages()) {
+                    const cb = pg.getCropBox();
+                    const rot = ((pg.getRotation().angle % 360) + 360) % 360;
+                    const corners = [[r.x, r.y], [r.x + r.w, r.y], [r.x, r.y + r.h], [r.x + r.w, r.y + r.h]].map(([u, v]) => pdfcropToOriginal(u, v, rot));
+                    const ox0 = Math.min(...corners.map(c => c[0])), ox1 = Math.max(...corners.map(c => c[0]));
+                    const oy0 = Math.min(...corners.map(c => c[1])), oy1 = Math.max(...corners.map(c => c[1]));
+                    const x = cb.x + ox0 * cb.width, y = cb.y + (1 - oy1) * cb.height;
+                    const w = (ox1 - ox0) * cb.width, h = (oy1 - oy0) * cb.height;
+                    pg.setCropBox(x, y, w, h);
+                    pg.setMediaBox(x, y, w, h);
+                }
+                const bytes = await outDoc.save();
+                triggerDownload(new Blob([bytes], { type: 'application/pdf' }), generate10DigitName('pdf'));
+                showToast('PDF cropped & downloaded');
+            } catch (err) { showToast('Error cropping PDF!', 'error'); }
+            toggleLoader(false);
+        });
+
+        // ======================================================================
         // TOOL 8: ROUND CORNERS
         // ======================================================================
         const curveInput = document.getElementById('curve-input'), curveInitUI = document.getElementById('curve-init-ui'), curveWorkspace = document.getElementById('curve-workspace'), curvePreviewCanvas = document.getElementById('curve-preview-canvas'), curveRadius = document.getElementById('curve-radius'), curveRadiusVal = document.getElementById('curve-radius-val'), curveDownloadBtn = document.getElementById('curve-download');
@@ -2395,7 +2762,7 @@
         // ======================================================================
         // TOOL 9: EXIF METADATA EDITOR
         // ======================================================================
-        const metaInput = document.getElementById('meta-input'), metaInitUI = document.getElementById('meta-init-ui'), metaWorkspace = document.getElementById('meta-workspace'), metaPreview = document.getElementById('meta-preview');
+        const metaInput = document.getElementById('meta-input'), metaInitUI = document.getElementById('meta-init-ui'), metaWorkspace = document.getElementById('meta-workspace');
         const metaBrand = document.getElementById('meta-brand'), metaModel = document.getElementById('meta-model'), metaDatetime = document.getElementById('meta-datetime'), metaSecond = document.getElementById('meta-second'), metaDownloadBtn = document.getElementById('meta-download');
         
         let metaCurrentDataUrl = '', metaExifObj = null;
@@ -2406,7 +2773,6 @@
                 const reader = new FileReader();
                 reader.onload = (ev) => { 
                     metaCurrentDataUrl = ev.target.result; 
-                    metaPreview.src = metaCurrentDataUrl; 
                     metaInitUI.classList.add('hidden'); 
                     metaWorkspace.classList.remove('hidden'); 
                     loadExifToForm(metaCurrentDataUrl); 
@@ -2491,7 +2857,7 @@
         // ======================================================================
         // TOOL 10: CONVERT FORMAT
         // ======================================================================
-        const imgConvInput = document.getElementById('img-conv-input'), imgConvInitUI = document.getElementById('img-conv-init-ui'), imgConvWorkspace = document.getElementById('img-conv-workspace'), imgConvPreview = document.getElementById('img-conv-preview'), imgConvDownloadBtn = document.getElementById('img-conv-download');
+        const imgConvInput = document.getElementById('img-conv-input'), imgConvInitUI = document.getElementById('img-conv-init-ui'), imgConvWorkspace = document.getElementById('img-conv-workspace'), imgConvDownloadBtn = document.getElementById('img-conv-download');
         let imgConvObj = null, imgConvOriginalDataUrl = '';
         
         imgConvInput.addEventListener('change', (e) => { if(e.target.files.length) handleImgConvFile(e.target.files[0]); });
@@ -2500,7 +2866,7 @@
             if (!file.type.match(/image.*/)) return; const reader = new FileReader();
             reader.onload = (e) => { 
                 imgConvOriginalDataUrl = e.target.result;
-                imgConvObj = new Image(); imgConvObj.onload = () => { imgConvPreview.src = imgConvOriginalDataUrl; imgConvInitUI.classList.add('hidden'); imgConvWorkspace.classList.remove('hidden'); }; imgConvObj.src = imgConvOriginalDataUrl; 
+                imgConvObj = new Image(); imgConvObj.onload = () => { imgConvInitUI.classList.add('hidden'); imgConvWorkspace.classList.remove('hidden'); }; imgConvObj.src = imgConvOriginalDataUrl; 
             }; reader.readAsDataURL(file);
         }
         imgConvDownloadBtn.addEventListener('click', () => {
@@ -3563,9 +3929,72 @@
         let pdftxtZoomMultiplier = 1.0;
         let pdftxtPageStore = {};
         let pdftxtSelectedId = null;
+        let pdftxtDevanagariFontPromise = null;
+        const PDFTXT_DEVANAGARI_FONT_URL = 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosansdevanagari/NotoSansDevanagari%5Bwdth,wght%5D.ttf';
+
+        function hasDevanagariText(value) {
+            return /[\u0900-\u097F\uA8E0-\uA8FF\u11B00-\u11B09]/u.test(String(value || ''));
+        }
+
+        async function getPdfTextDevanagariFont(pdfDoc) {
+            if (!window.fontkit) throw new Error('Hindi font engine did not load. Check your internet connection and reload the app.');
+            if (!pdftxtDevanagariFontPromise) {
+                pdftxtDevanagariFontPromise = fetch(PDFTXT_DEVANAGARI_FONT_URL, { mode: 'cors', cache: 'force-cache' })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Could not download the Hindi font.');
+                        return response.arrayBuffer();
+                    })
+                    .catch(error => { pdftxtDevanagariFontPromise = null; throw error; });
+            }
+            const fontBytes = await pdftxtDevanagariFontPromise;
+            pdfDoc.registerFontkit(window.fontkit);
+            return pdfDoc.embedFont(fontBytes);
+        }
 
         function rgbToHex(r, g, b) {
             return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+        }
+
+        let pdftxtHindiCanvasFontPromise = null;
+        async function ensurePdfTextHindiCanvasFont() {
+            if (!pdftxtHindiCanvasFontPromise) {
+                pdftxtHindiCanvasFontPromise = (async () => {
+                    if (!pdftxtDevanagariFontPromise) {
+                        pdftxtDevanagariFontPromise = fetch(PDFTXT_DEVANAGARI_FONT_URL, { mode: 'cors', cache: 'force-cache' })
+                            .then(response => { if (!response.ok) throw new Error('Could not download the Hindi font.'); return response.arrayBuffer(); })
+                            .catch(error => { pdftxtDevanagariFontPromise = null; throw error; });
+                    }
+                    const bytes = await pdftxtDevanagariFontPromise;
+                    const face = new FontFace('AEXNotoSansDevanagari', bytes);
+                    await face.load();
+                    document.fonts.add(face);
+                    await document.fonts.load('16px AEXNotoSansDevanagari');
+                    return true;
+                })().catch(error => { pdftxtHindiCanvasFontPromise = null; throw error; });
+            }
+            return pdftxtHindiCanvasFontPromise;
+        }
+
+        async function rasterizeHindiPdfText(text, fontSizePt, colorHex) {
+            await ensurePdfTextHindiCanvasFont();
+            const scale = 3;
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.font = `${Math.max(6, fontSizePt) * scale}px AEXNotoSansDevanagari`;
+            const metrics = ctx.measureText(text || ' ');
+            const width = Math.max(2, Math.ceil(metrics.width + fontSizePt * scale * 0.3));
+            const height = Math.max(2, Math.ceil(fontSizePt * scale * 1.9));
+            canvas.width = width;
+            canvas.height = height;
+            const draw = canvas.getContext('2d');
+            draw.font = `${Math.max(6, fontSizePt) * scale}px AEXNotoSansDevanagari`;
+            draw.textBaseline = 'alphabetic';
+            draw.fillStyle = colorHex;
+            const baseline = Math.ceil(fontSizePt * scale * 1.35);
+            draw.fillText(text, Math.ceil(fontSizePt * scale * 0.12), baseline);
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+            if (!blob) throw new Error('Could not render Hindi text.');
+            return { bytes: await blob.arrayBuffer(), width: canvas.width / scale, height: canvas.height / scale, baselineOffset: baseline / scale };
         }
 
         function mapPdfFontToStandard(rawFontName = '', fontObj = null) {
@@ -3595,7 +4024,8 @@
             const isBold = stdFontKey.includes('Bold');
             const isItalic = stdFontKey.includes('Italic') || stdFontKey.includes('Oblique');
             let family = 'Helvetica, Arial, sans-serif';
-            if (stdFontKey.startsWith('TimesRoman')) family = '"Times New Roman", Times, Georgia, serif';
+            if (stdFontKey === 'NotoSansDevanagari') family = '"Noto Sans Devanagari", "Nirmala UI", sans-serif';
+            else if (stdFontKey.startsWith('TimesRoman')) family = '"Times New Roman", Times, Georgia, serif';
             else if (stdFontKey.startsWith('Courier')) family = '"Courier New", Courier, monospace';
             return {
                 fontFamily: family,
@@ -3826,7 +4256,7 @@
                     const cssFont = mapStandardFontToCss(blk.fontFamily);
                     box.style.backgroundColor = blk.bgColor;
                     box.style.color = blk.color;
-                    box.style.fontFamily = cssFont.fontFamily;
+                    box.style.fontFamily = hasDevanagariText(blk.text) ? '"Noto Sans Devanagari", "Nirmala UI", sans-serif' : cssFont.fontFamily;
                     box.style.fontWeight = cssFont.fontWeight;
                     box.style.fontStyle = cssFont.fontStyle;
                     box.style.fontSize = `${blk.fontSize * pdftxtPageScale}px`;
@@ -3834,6 +4264,10 @@
                     box.style.display = 'flex';
                     box.style.alignItems = 'center';
                     box.style.whiteSpace = 'nowrap';
+                    if (hasDevanagariText(blk.text)) {
+                        const estimatedWidth = Math.max(widthPx, Array.from(blk.text).length * blk.fontSize * pdftxtPageScale * 0.72 + 8);
+                        box.style.width = `${estimatedWidth}px`;
+                    }
                     box.style.padding = '0 2px';
                     box.style.transform = `translate(${blk.offsetX * pdftxtPageScale}px, ${-blk.offsetY * pdftxtPageScale}px)`;
                     box.textContent = blk.deleted ? '' : blk.text;
@@ -3898,6 +4332,10 @@
             if (!blk) return;
             blk.text = pdftxtEditContent.value;
             blk.deleted = false;
+            if (hasDevanagariText(blk.text)) {
+                blk.fontFamily = 'NotoSansDevanagari';
+                pdftxtFontFamily.value = 'NotoSansDevanagari';
+            }
             drawPdfTextOverlays();
         });
         pdftxtFontFamily.addEventListener('change', () => {
@@ -4033,6 +4471,11 @@
                     CourierOblique: await pdfDoc.embedFont(PDFLib.StandardFonts.CourierOblique),
                     CourierBoldOblique: await pdfDoc.embedFont(PDFLib.StandardFonts.CourierBoldOblique)
                 };
+                const devanagariNeeded = Object.values(pdftxtPageStore).some(items =>
+                    items.some(blk => !blk.deleted && blk.text && hasDevanagariText(blk.text) &&
+                        (blk.isNew || blk.text !== blk.origText || blk.offsetX !== 0 || blk.offsetY !== 0 || blk.color !== blk.origColor || blk.fontSize !== blk.origFontSize || blk.fontFamily !== blk.origFontFamily))
+                );
+                if (devanagariNeeded) await ensurePdfTextHindiCanvasFont();
 
                 const pages = pdfDoc.getPages();
                 for (const [pageNumStr, items] of Object.entries(pdftxtPageStore)) {
@@ -4046,26 +4489,43 @@
 
                         const bgRgb = hexToRgbNorm(blk.bgColor);
                         const txtRgb = hexToRgbNorm(blk.color);
+                        const isHindi = hasDevanagariText(blk.text);
+                        const hindiRaster = (!blk.deleted && blk.text && isHindi)
+                            ? await rasterizeHindiPdfText(blk.text, blk.fontSize, blk.color)
+                            : null;
                         const chosenFont = fontMap[blk.fontFamily] || fontMap.Helvetica;
+                        const replacementWidth = (!blk.deleted && blk.text)
+                            ? (hindiRaster ? hindiRaster.width : chosenFont.widthOfTextAtSize(blk.text, blk.fontSize))
+                            : 0;
 
                         if (!blk.isNew) {
                             page.drawRectangle({
                                 x: blk.xPt - 1.5,
                                 y: blk.yPt - blk.origFontSize * 0.25,
-                                width: blk.wPt + 4,
-                                height: blk.origFontSize * 1.25,
+                                width: Math.max(blk.wPt + 4, replacementWidth + 6),
+                                height: Math.max(blk.origFontSize * 1.25, blk.fontSize * (hindiRaster ? 1.9 : 1.3)),
                                 color: PDFLib.rgb(bgRgb.r, bgRgb.g, bgRgb.b)
                             });
                         }
 
                         if (!blk.deleted && blk.text.length > 0) {
-                            page.drawText(blk.text, {
-                                x: blk.xPt + blk.offsetX,
-                                y: blk.yPt + blk.offsetY,
-                                size: blk.fontSize,
-                                font: chosenFont,
-                                color: PDFLib.rgb(txtRgb.r, txtRgb.g, txtRgb.b)
-                            });
+                            if (hindiRaster) {
+                                const png = await pdfDoc.embedPng(hindiRaster.bytes);
+                                page.drawImage(png, {
+                                    x: blk.xPt + blk.offsetX,
+                                    y: blk.yPt + blk.offsetY - hindiRaster.height * 0.55,
+                                    width: hindiRaster.width,
+                                    height: hindiRaster.height
+                                });
+                            } else {
+                                page.drawText(blk.text, {
+                                    x: blk.xPt + blk.offsetX,
+                                    y: blk.yPt + blk.offsetY,
+                                    size: blk.fontSize,
+                                    font: chosenFont,
+                                    color: PDFLib.rgb(txtRgb.r, txtRgb.g, txtRgb.b)
+                                });
+                            }
                         }
                     }
                 }
@@ -4078,6 +4538,102 @@
             }
             toggleLoader(false);
         });
+        // ======================================================================
+        // MOVE THE EDITED IMAGE TO ANOTHER IMAGE TAB
+        // ======================================================================
+        const moveImageTargets = [
+            { tab: 'tab-img-comp', input: 'comp-input', label: 'Compress', mime: 'image/png' },
+            { tab: 'tab-img-adjust', input: 'adj-input', label: 'Adjust Image', mime: 'image/png' },
+            { tab: 'tab-img-crop', input: 'crop-input', label: 'Cropper', mime: 'image/png' },
+            { tab: 'tab-img-curve', input: 'curve-input', label: 'Round Corners', mime: 'image/png' },
+            { tab: 'tab-img-meta', input: 'meta-input', label: 'EXIF Editor', mime: 'image/jpeg' },
+            { tab: 'tab-img-conv', input: 'img-conv-input', label: 'Convert', mime: 'image/png' },
+            { tab: 'tab-img-watermark', input: 'wm-input', label: 'Watermark', mime: 'image/png' }
+        ];
+
+        // Current (edited) image of each single-image tool
+        const moveImageSources = {
+            'tab-img-adjust': () => {
+                if (!adjImgObj) return null;
+                const c = document.createElement('canvas'); c.width = adjImgObj.naturalWidth; c.height = adjImgObj.naturalHeight;
+                const cx = c.getContext('2d');
+                cx.filter = `brightness(${adjBri.value}%) contrast(${adjCon.value}%) saturate(${adjSat.value}%) hue-rotate(${adjHue.value}deg) sepia(${adjSep.value}%)`;
+                cx.drawImage(adjImgObj, 0, 0);
+                return c.toDataURL('image/png');
+            },
+            'tab-img-crop': () => cropper ? cropper.getCroppedCanvas().toDataURL('image/png') : null,
+            'tab-img-curve': () => curveImgObj ? curvePreviewCanvas.toDataURL('image/png') : null,
+            'tab-img-meta': () => metaCurrentDataUrl || null,
+            'tab-img-conv': () => imgConvObj ? imgConvOriginalDataUrl : null,
+            'tab-img-watermark': () => wmImgObj ? wmPreviewCanvas.toDataURL('image/png') : null
+        };
+
+        function moveDataUrlToMime(dataUrl, mime) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+                    const cx = c.getContext('2d');
+                    if (mime === 'image/jpeg') { cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, c.width, c.height); }
+                    cx.drawImage(img, 0, 0);
+                    resolve(c.toDataURL(mime, 0.95));
+                };
+                img.onerror = reject;
+                img.src = dataUrl;
+            });
+        }
+
+        function dataUrlToFile(dataUrl, name) {
+            const [head, b64] = dataUrl.split(',');
+            const mime = head.match(/:(.*?);/)[1];
+            const bin = atob(b64); const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return new File([arr], name, { type: mime });
+        }
+
+        async function sendImageToTab(sourceTab, targetTab) {
+            const target = moveImageTargets.find(t => t.tab === targetTab);
+            const getter = moveImageSources[sourceTab];
+            const src = getter ? getter() : null;
+            if (!target || !src) { showToast('No image to move yet', 'error'); return; }
+            try {
+                const converted = await moveDataUrlToMime(src, target.mime);
+                const file = dataUrlToFile(converted, generate10DigitName(target.mime === 'image/jpeg' ? 'jpg' : 'png'));
+                const dt = new DataTransfer(); dt.items.add(file);
+                const input = document.getElementById(target.input);
+                input.files = dt.files;
+                input.dispatchEvent(new Event('change'));
+                switchTab(target.tab);
+                showToast(`Image moved to ${target.label}`);
+            } catch (err) { showToast('Could not move image', 'error'); }
+        }
+
+        // Build a "Move image to" bar inside each single-image tool workspace
+        const moveBarWorkspaces = {
+            'tab-img-adjust': 'adj-workspace', 'tab-img-crop': 'crop-workspace', 'tab-img-curve': 'curve-workspace',
+            'tab-img-meta': 'meta-workspace', 'tab-img-conv': 'img-conv-workspace', 'tab-img-watermark': 'wm-workspace'
+        };
+        Object.entries(moveBarWorkspaces).forEach(([sourceTab, wsId]) => {
+            const ws = document.getElementById(wsId);
+            if (!ws) return;
+            const options = moveImageTargets.filter(t => t.tab !== sourceTab).map(t => `<option value="${t.tab}">${t.label}</option>`).join('');
+            const bar = document.createElement('div');
+            bar.className = 'flex flex-col sm:flex-row items-center justify-center gap-3 mt-6';
+            bar.innerHTML = `<span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300"><i class="fa-solid fa-share-from-square mr-1"></i>Move image to</span>` +
+                `<div class="neu-select-wrap"><select class="neu-select py-2.5 px-4 font-bold text-sm">${options}</select></div>` +
+                `<button type="button" class="px-6 py-2.5 neu-btn rounded-full font-bold text-sm">Move</button>`;
+            const sel = bar.querySelector('select');
+            bar.querySelector('button').addEventListener('click', () => sendImageToTab(sourceTab, sel.value));
+            ws.appendChild(bar);
+        });
+
+        // ======================================================================
+        // CLEAR ALL DATA (ONE CLICK): resets every tool, photo and PDF
+        // ======================================================================
+        function clearAllAppData() {
+            window.location.replace(window.location.pathname + window.location.search);
+        }
+
     </script>
 </body>
 </html>
