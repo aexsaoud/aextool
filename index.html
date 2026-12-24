@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AEX Tools Hub</title>
-    <link rel="manifest" href="manifest.json">
+    <title>xTools Hub</title>
     <!-- PWA WebAPK & Manifest Setup (Light #e0e5ec Default to Prevent Startup Flash) -->
     <link rel="manifest" href="data:application/manifest+json;utf8,%7B%22name%22%3A%22AEX%20Tools%20Hub%22%2C%22short_name%22%3A%22AEX%20Tools%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23e0e5ec%22%2C%22theme_color%22%3A%22%23e0e5ec%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Butf8%2C%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%20width%3D'512'%20height%3D'512'%3E%3Crect%20width%3D'512'%20height%3D'512'%20rx%3D'120'%20fill%3D'%237c3aed'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'58%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20fill%3D'white'%20font-family%3D'sans-serif'%20font-weight%3D'900'%20font-size%3D'190'%3EAEX%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
     <meta name="theme-color" content="#e0e5ec">
     <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'><rect width='512' height='512' rx='120' fill='%237c3aed'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900' font-size='190'>AEX</text></svg>">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome & Cropper CSS -->
@@ -918,7 +917,7 @@
                 </div>
                 <h3 class="text-xl font-bold text-slate-700 dark:text-slate-100">Select Photos</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">JPG, PNG, WEBP</p>
-                <input type="file" id="comp-input" class="hidden" accept="image/jpeg, image/png, image/webp" multiple>
+                <input type="file" id="comp-input" class="hidden" multiple>
             </div>
             
             <div id="comp-workspace" class="hidden mt-4">
@@ -968,7 +967,7 @@
                 <i class="fa-solid fa-sliders text-brand-500 dark:text-brand-400 mr-2"></i>Adjust Colors
             </h2>
             
-            <input type="file" id="adj-input" class="hidden" accept="image/*">
+            <input type="file" id="adj-input" class="hidden">
             <div id="adj-init-ui" class="drop-zone p-12 sm:p-16 text-center cursor-pointer" onclick="document.getElementById('adj-input').click()">
                 <div class="neu-icon-badge">
                     <i class="fa-solid fa-wand-magic-sparkles text-4xl text-brand-500 dark:text-brand-400"></i>
@@ -1176,7 +1175,7 @@
             <h2 class="text-2xl font-bold text-slate-700 dark:text-slate-100 mb-6 font-stylish text-center">
                 <i class="fa-solid fa-crop-simple text-brand-500 dark:text-brand-400 mr-2"></i>Smart Cropper
             </h2>
-            <input type="file" id="crop-input" class="hidden" accept="image/*">
+            <input type="file" id="crop-input" class="hidden">
             <div id="crop-init-ui" class="drop-zone p-12 sm:p-16 text-center cursor-pointer" onclick="document.getElementById('crop-input').click()">
                 <div class="neu-icon-badge">
                     <i class="fa-regular fa-image text-4xl text-brand-500 dark:text-brand-400"></i>
@@ -1295,7 +1294,7 @@
             <h2 class="text-2xl font-bold text-slate-700 dark:text-slate-100 mb-6 font-stylish text-center">
                 <i class="fa-solid fa-circle-notch text-brand-500 dark:text-brand-400 mr-2"></i>Round Corners
             </h2>
-            <input type="file" id="curve-input" class="hidden" accept="image/*">
+            <input type="file" id="curve-input" class="hidden">
             <div id="curve-init-ui" class="drop-zone p-12 sm:p-16 text-center cursor-pointer" onclick="document.getElementById('curve-input').click()">
                 <div class="neu-icon-badge">
                     <i class="fa-solid fa-shapes text-4xl text-brand-500 dark:text-brand-400"></i>
@@ -1378,7 +1377,7 @@
             <h2 class="text-2xl font-bold text-slate-700 dark:text-slate-100 mb-6 font-stylish text-center">
                 <i class="fa-solid fa-shuffle text-brand-500 dark:text-brand-400 mr-2"></i>Convert Format
             </h2>
-            <input type="file" id="img-conv-input" class="hidden" accept="image/*">
+            <input type="file" id="img-conv-input" class="hidden">
             <div id="img-conv-init-ui" class="drop-zone p-12 sm:p-16 text-center cursor-pointer" onclick="document.getElementById('img-conv-input').click()">
                 <div class="neu-icon-badge">
                     <i class="fa-solid fa-photo-film text-4xl text-brand-500 dark:text-brand-400"></i>
@@ -1460,7 +1459,7 @@
             <h2 class="text-2xl font-bold text-slate-700 dark:text-slate-100 mb-6 font-stylish text-center">
                 <i class="fa-solid fa-copyright text-brand-500 dark:text-brand-400 mr-2"></i>Watermark
             </h2>
-            <input type="file" id="wm-input" class="hidden" accept="image/*">
+            <input type="file" id="wm-input" class="hidden">
             <div id="wm-init-ui" class="drop-zone p-12 sm:p-16 text-center cursor-pointer" onclick="document.getElementById('wm-input').click()">
                 <div class="neu-icon-badge">
                     <i class="fa-solid fa-pen-nib text-4xl text-brand-500 dark:text-brand-400"></i>
@@ -2088,7 +2087,12 @@
                 if (len < 2 || i + len > bytes.length) break;
                 const segEnd = i + len;
                 if ((marker >= 0xe0 && marker <= 0xef) || marker === 0xfe) {
-                    segments.push({ marker, raw: bytes.slice(segStart, segEnd) });
+                    const segRaw = bytes.slice(segStart, segEnd);
+                    if (marker === 0xe2 && metaStartsWithAscii(segRaw, 4, 'MPF\0')) {
+                        i = segEnd;
+                        continue;
+                    }
+                    segments.push({ marker, raw: segRaw });
                 }
                 i = segEnd;
             }
@@ -2264,16 +2268,384 @@
             if (typeof createImageBitmap === 'function') {
                 try {
                     const bmp = await createImageBitmap(file, { imageOrientation: 'none' });
-                    return { source: bmp, width: bmp.width, height: bmp.height };
+                    return { source: bmp, width: bmp.width, height: bmp.height, orientationBaked: false };
                 } catch (_) {}
             }
             return new Promise((resolve, reject) => {
                 const url = URL.createObjectURL(file);
                 const img = new Image();
-                img.onload = () => { URL.revokeObjectURL(url); resolve({ source: img, width: img.naturalWidth, height: img.naturalHeight }); };
+                img.onload = () => { URL.revokeObjectURL(url); resolve({ source: img, width: img.naturalWidth, height: img.naturalHeight, orientationBaked: true }); };
                 img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image decode failed')); };
                 img.src = url;
             });
+        }
+
+        // ======================================================================
+        // UNIVERSAL CRC-32, EXIF DATE/ORIENTATION ENGINE & DUAL-TIMESTAMP ZIP
+        // Preserves metadata across JPEG/PNG/WebP and writes BOTH DOS local time
+        // AND Info-ZIP 0x5455 UTC Unix epoch inside every exported ZIP!
+        // ======================================================================
+        const AEX_CRC32_TABLE = (function () {
+            const t = new Uint32Array(256);
+            for (let i = 0; i < 256; i++) {
+                let c = i;
+                for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                t[i] = c >>> 0;
+            }
+            return t;
+        })();
+
+        function aexCrc32(u8, start = 0, end = u8.length) {
+            let crc = 0xFFFFFFFF;
+            for (let i = start; i < end; i++) crc = AEX_CRC32_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+            return (crc ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        function parseTiffExifBytes(tiffBytes, patchOptions = null) {
+            const info = { hasExif: false, dateTimeOriginal: null, dateTimeDigitized: null, dateTime: null, orientation: 1 };
+            if (!tiffBytes || tiffBytes.length < 8) return info;
+            const endian = (tiffBytes[0] << 8) | tiffBytes[1];
+            const little = endian === 0x4949;
+            if (!little && endian !== 0x4D4D) return info;
+            info.hasExif = true;
+
+            const view = new DataView(tiffBytes.buffer, tiffBytes.byteOffset, tiffBytes.byteLength);
+            const r16 = (p) => (p + 2 <= tiffBytes.length ? view.getUint16(p, little) : 0);
+            const r32 = (p) => (p + 4 <= tiffBytes.length ? view.getUint32(p, little) : 0);
+            const w16 = (p, v) => { if (p + 2 <= tiffBytes.length) view.setUint16(p, v, little); };
+            const w32 = (p, v) => { if (p + 4 <= tiffBytes.length) view.setUint32(p, v, little); };
+
+            function readAscii(entryPos, count) {
+                if (count <= 0 || count > 256) return null;
+                const dataPos = count <= 4 ? entryPos + 8 : r32(entryPos + 8);
+                if (dataPos < 0 || dataPos + count > tiffBytes.length) return null;
+                let str = '';
+                for (let i = 0; i < count; i++) {
+                    const c = tiffBytes[dataPos + i];
+                    if (c === 0) break;
+                    str += String.fromCharCode(c);
+                }
+                return str.trim() || null;
+            }
+
+            const ifd0 = r32(4);
+            if (ifd0 < 8 || ifd0 + 2 > tiffBytes.length) return info;
+            const count0 = r16(ifd0);
+            let exifIfd = 0;
+            for (let i = 0; i < count0; i++) {
+                const ep = ifd0 + 2 + i * 12;
+                if (ep + 12 > tiffBytes.length) break;
+                const tag = r16(ep), type = r16(ep + 2), cnt = r32(ep + 4);
+                if (tag === 0x0112 && type === 3) {
+                    info.orientation = r16(ep + 8);
+                    if (patchOptions && patchOptions.resetOrientation && info.orientation !== 1) w16(ep + 8, 1);
+                } else if (tag === 0x0132 && type === 2) {
+                    info.dateTime = readAscii(ep, cnt);
+                } else if (tag === 0x8769) {
+                    exifIfd = r32(ep + 8);
+                }
+            }
+            if (exifIfd >= 8 && exifIfd + 2 <= tiffBytes.length) {
+                const countE = r16(exifIfd);
+                for (let i = 0; i < countE; i++) {
+                    const ep = exifIfd + 2 + i * 12;
+                    if (ep + 12 > tiffBytes.length) break;
+                    const tag = r16(ep), type = r16(ep + 2), cnt = r32(ep + 4);
+                    if (tag === 0x9003 && type === 2) info.dateTimeOriginal = readAscii(ep, cnt);
+                    else if (tag === 0x9004 && type === 2) info.dateTimeDigitized = readAscii(ep, cnt);
+                    else if (tag === 0xA002 && patchOptions && patchOptions.newWidth) {
+                        if (type === 3) w16(ep + 8, Math.min(65535, patchOptions.newWidth));
+                        else if (type === 4) w32(ep + 8, patchOptions.newWidth);
+                    } else if (tag === 0xA003 && patchOptions && patchOptions.newHeight) {
+                        if (type === 3) w16(ep + 8, Math.min(65535, patchOptions.newHeight));
+                        else if (type === 4) w32(ep + 8, patchOptions.newHeight);
+                    }
+                }
+            }
+            return info;
+        }
+
+        function extractTiffExifFromImageBytes(bytes, fmt) {
+            if (!bytes || !bytes.length) return null;
+            if (fmt === 'jpeg') {
+                const segs = extractJpegRawMeta(bytes);
+                for (const s of segs) {
+                    if (s.marker === 0xe1 && metaStartsWithAscii(s.raw, 4, 'Exif\0\0')) {
+                        return s.raw.slice(10);
+                    }
+                }
+            } else if (fmt === 'png') {
+                const chunks = extractPngRawMeta(bytes);
+                const ex = chunks.find(c => c.type === 'eXIf');
+                if (ex && ex.raw.length > 12) return ex.raw.slice(8, ex.raw.length - 4);
+            } else if (fmt === 'webp') {
+                const chunks = extractWebpRawMeta(bytes);
+                const ex = chunks.find(c => c.type === 'EXIF');
+                if (ex && ex.payload && ex.payload.length >= 8) {
+                    if (metaStartsWithAscii(ex.payload, 0, 'Exif\0\0')) return ex.payload.slice(6);
+                    return ex.payload.slice(0);
+                }
+            }
+            return null;
+        }
+
+        function formatExifDateFromDate(d) {
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${d.getFullYear()}:${pad(d.getMonth() + 1)}:${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        }
+
+        function buildMinimalTiffExif(exifDateStr) {
+            const dt = (exifDateStr || formatExifDateFromDate(new Date())).slice(0, 19);
+            const dtBytes = new Uint8Array(20);
+            for (let i = 0; i < dt.length; i++) dtBytes[i] = dt.charCodeAt(i);
+            dtBytes[19] = 0;
+            const out = new Uint8Array(140);
+            const v = new DataView(out.buffer);
+            out[0] = 0x49; out[1] = 0x49;
+            v.setUint16(2, 42, true); v.setUint32(4, 8, true);
+            v.setUint16(8, 3, true);
+            v.setUint16(10, 0x0112, true); v.setUint16(12, 3, true); v.setUint32(14, 1, true); v.setUint16(18, 1, true);
+            v.setUint16(22, 0x0132, true); v.setUint16(24, 2, true); v.setUint32(26, 20, true); v.setUint32(30, 50, true);
+            v.setUint16(34, 0x8769, true); v.setUint16(36, 4, true); v.setUint32(38, 1, true); v.setUint32(42, 70, true);
+            v.setUint32(46, 0, true);
+            out.set(dtBytes, 50);
+            v.setUint16(70, 2, true);
+            v.setUint16(72, 0x9003, true); v.setUint16(74, 2, true); v.setUint32(76, 20, true); v.setUint32(80, 100, true);
+            v.setUint16(84, 0x9004, true); v.setUint16(86, 2, true); v.setUint32(88, 20, true); v.setUint32(92, 120, true);
+            v.setUint32(96, 0, true);
+            out.set(dtBytes, 100); out.set(dtBytes, 120);
+            return out;
+        }
+
+        function wrapTiffAsJpegApp1(tiffBytes) {
+            const len = 2 + 6 + tiffBytes.length;
+            const seg = new Uint8Array(2 + len);
+            seg[0] = 0xFF; seg[1] = 0xE1;
+            seg[2] = (len >> 8) & 0xFF; seg[3] = len & 0xFF;
+            seg[4] = 0x45; seg[5] = 0x78; seg[6] = 0x69; seg[7] = 0x66; seg[8] = 0x00; seg[9] = 0x00;
+            seg.set(tiffBytes, 10);
+            return { marker: 0xe1, raw: seg };
+        }
+
+        function wrapTiffAsPngExifChunk(tiffBytes) {
+            const chunk = new Uint8Array(12 + tiffBytes.length);
+            const v = new DataView(chunk.buffer);
+            v.setUint32(0, tiffBytes.length, false);
+            chunk[4] = 0x65; chunk[5] = 0x58; chunk[6] = 0x49; chunk[7] = 0x66; // eXIf
+            chunk.set(tiffBytes, 8);
+            const crc = aexCrc32(chunk, 4, 8 + tiffBytes.length);
+            v.setUint32(8 + tiffBytes.length, crc, false);
+            return { type: 'eXIf', raw: chunk };
+        }
+
+        function wrapTiffAsWebpExifChunk(tiffBytes) {
+            const pad = tiffBytes.length % 2;
+            const chunk = new Uint8Array(8 + tiffBytes.length + pad);
+            chunk[0] = 0x45; chunk[1] = 0x58; chunk[2] = 0x49; chunk[3] = 0x46; // EXIF
+            new DataView(chunk.buffer).setUint32(4, tiffBytes.length, true);
+            chunk.set(tiffBytes, 8);
+            return { type: 'EXIF', payload: tiffBytes, raw: chunk };
+        }
+
+        function parseExifDateString(str) {
+            if (!str) return null;
+            const m = String(str).match(/^(\d{4})[:\-](\d{2})[:\-](\d{2})[ T](\d{2}):(\d{2}):(\d{2})/);
+            if (!m) return null;
+            const y = +m[1], mo = +m[2], d = +m[3], hh = +m[4], mm = +m[5], ss = +m[6];
+            if (y < 1980 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+            return new Date(y, mo - 1, d, hh, mm, ss);
+        }
+
+        function parseDateFromFilename(filename) {
+            if (!filename) return null;
+            let m = filename.match(/(20\d{2})[-_]?(\d{2})[-_]?(\d{2})[-_ T](\d{2})[-_]?(\d{2})[-_]?(\d{2})/);
+            if (m) {
+                const y = +m[1], mo = +m[2], d = +m[3], hh = +m[4], mm = +m[5], ss = +m[6];
+                if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31 && hh <= 23 && mm <= 59 && ss <= 59) {
+                    return new Date(y, mo - 1, d, hh, mm, ss);
+                }
+            }
+            m = filename.match(/(20\d{2})[-_]?(\d{2})[-_]?(\d{2})[-_]WA/i);
+            if (m) {
+                const y = +m[1], mo = +m[2], d = +m[3];
+                if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) return new Date(y, mo - 1, d, 12, 0, 0);
+            }
+            return null;
+        }
+
+        function resolvePhotoOriginalDate(origBytes, origFmt, origFile) {
+            const tiff = extractTiffExifFromImageBytes(origBytes, origFmt);
+            if (tiff) {
+                const info = parseTiffExifBytes(tiff, null);
+                const d = parseExifDateString(info.dateTimeOriginal || info.dateTimeDigitized || info.dateTime);
+                if (d) return d;
+            }
+            const now = Date.now();
+            const lm = (origFile && origFile.lastModified) ? origFile.lastModified : now;
+            if (Math.abs(now - lm) < 5 * 60 * 1000 && origFile && origFile.name) {
+                const fnDate = parseDateFromFilename(origFile.name);
+                if (fnDate) return fnDate;
+            }
+            return new Date(lm);
+        }
+
+        function preserveMetadataOnBytes(origBytes, origFile, newBytes, targetMime, width, height, orientationBaked = true) {
+            const origFmt = origBytes ? detectBinaryImageFormat(origBytes, origFile ? origFile.type : '') : 'unknown';
+            const targetFmt = detectBinaryImageFormat(newBytes, targetMime);
+            const origDate = resolvePhotoOriginalDate(origBytes, origFmt, origFile);
+
+            if (origBytes && origFmt === targetFmt && origFmt !== 'unknown') {
+                const rawMeta = extractRawMetadata(origBytes, origFmt);
+                let hasExifSeg = false;
+                const patchedSegs = rawMeta.map(seg => {
+                    const clonedRaw = new Uint8Array(seg.raw);
+                    if (targetFmt === 'jpeg' && seg.marker === 0xe1 && metaStartsWithAscii(clonedRaw, 4, 'Exif\0\0')) {
+                        hasExifSeg = true;
+                        if (orientationBaked) {
+                            const tiffView = clonedRaw.subarray(10);
+                            parseTiffExifBytes(tiffView, { resetOrientation: true, newWidth: width, newHeight: height });
+                        }
+                    } else if (targetFmt === 'png' && seg.type === 'eXIf') {
+                        hasExifSeg = true;
+                    } else if (targetFmt === 'webp' && seg.type === 'EXIF') {
+                        hasExifSeg = true;
+                    }
+                    return { ...seg, raw: clonedRaw };
+                });
+
+                if (!hasExifSeg) {
+                    const minTiff = buildMinimalTiffExif(formatExifDateFromDate(origDate));
+                    if (targetFmt === 'jpeg') patchedSegs.unshift(wrapTiffAsJpegApp1(minTiff));
+                    else if (targetFmt === 'png') patchedSegs.unshift(wrapTiffAsPngExifChunk(minTiff));
+                    else if (targetFmt === 'webp') patchedSegs.unshift(wrapTiffAsWebpExifChunk(minTiff));
+                }
+                return { bytes: spliceRawMetadata(newBytes, targetFmt, patchedSegs, width, height), localDate: origDate };
+            }
+
+            // Cross-format preservation (e.g. JPEG -> PNG, JPEG -> WebP, PNG -> JPEG)
+            let tiff = origBytes ? extractTiffExifFromImageBytes(origBytes, origFmt) : null;
+            if (tiff) {
+                tiff = new Uint8Array(tiff);
+                if (orientationBaked) parseTiffExifBytes(tiff, { resetOrientation: true, newWidth: width, newHeight: height });
+            } else {
+                tiff = buildMinimalTiffExif(formatExifDateFromDate(origDate));
+            }
+
+            let outBytes = newBytes;
+            if (targetFmt === 'jpeg') outBytes = spliceJpegRawMeta(newBytes, [wrapTiffAsJpegApp1(tiff)]);
+            else if (targetFmt === 'png') outBytes = splicePngRawMeta(newBytes, [wrapTiffAsPngExifChunk(tiff)]);
+            else if (targetFmt === 'webp') outBytes = spliceWebpRawMeta(newBytes, [wrapTiffAsWebpExifChunk(tiff)], width, height);
+            return { bytes: outBytes, localDate: origDate };
+        }
+
+        function aexDateToDos(d) {
+            const year = Math.max(1980, Math.min(2107, d.getFullYear()));
+            const dosTime = ((d.getHours() & 0x1F) << 11) | ((d.getMinutes() & 0x3F) << 5) | (Math.floor(d.getSeconds() / 2) & 0x1F);
+            const dosDate = (((year - 1980) & 0x7F) << 9) | (((d.getMonth() + 1) & 0x0F) << 5) | (d.getDate() & 0x1F);
+            return { dosTime, dosDate };
+        }
+
+        function buildZipWithTimestamps(entries) {
+            const encoder = new TextEncoder();
+            const localParts = [];
+            const centralParts = [];
+            let offset = 0;
+
+            for (const entry of entries) {
+                const nameBytes = encoder.encode(entry.name);
+                const data = entry.data;
+                const fileCrc = aexCrc32(data);
+                const d = (entry.localDate instanceof Date && !isNaN(entry.localDate.getTime())) ? entry.localDate : new Date();
+                const { dosTime, dosDate } = aexDateToDos(d);
+                const unixSec = Math.floor(d.getTime() / 1000) >>> 0;
+
+                // Info-ZIP Extended Timestamp Extra Field (0x5455 "UT"): UTC mtime
+                const extra = new Uint8Array(9);
+                const ev = new DataView(extra.buffer);
+                ev.setUint16(0, 0x5455, true);
+                ev.setUint16(2, 5, true);
+                extra[4] = 0x01;
+                ev.setUint32(5, unixSec, true);
+
+                const lfh = new Uint8Array(30 + nameBytes.length + extra.length);
+                const lv = new DataView(lfh.buffer);
+                lv.setUint32(0, 0x04034B50, true);
+                lv.setUint16(4, 20, true);
+                lv.setUint16(6, 0x0800, true);
+                lv.setUint16(8, 0, true);
+                lv.setUint16(10, dosTime, true);
+                lv.setUint16(12, dosDate, true);
+                lv.setUint32(14, fileCrc, true);
+                lv.setUint32(18, data.length, true);
+                lv.setUint32(22, data.length, true);
+                lv.setUint16(26, nameBytes.length, true);
+                lv.setUint16(28, extra.length, true);
+                lfh.set(nameBytes, 30);
+                lfh.set(extra, 30 + nameBytes.length);
+
+                const cdh = new Uint8Array(46 + nameBytes.length + extra.length);
+                const cv = new DataView(cdh.buffer);
+                cv.setUint32(0, 0x02014B50, true);
+                cv.setUint16(4, 0x0314, true);
+                cv.setUint16(6, 20, true);
+                cv.setUint16(8, 0x0800, true);
+                cv.setUint16(10, 0, true);
+                cv.setUint16(12, dosTime, true);
+                cv.setUint16(14, dosDate, true);
+                cv.setUint32(16, fileCrc, true);
+                cv.setUint32(20, data.length, true);
+                cv.setUint32(24, data.length, true);
+                cv.setUint16(28, nameBytes.length, true);
+                cv.setUint16(30, extra.length, true);
+                cv.setUint16(32, 0, true);
+                cv.setUint16(34, 0, true);
+                cv.setUint16(36, 0, true);
+                cv.setUint32(38, 0x81A40000, true);
+                cv.setUint32(42, offset, true);
+                cdh.set(nameBytes, 46);
+                cdh.set(extra, 46 + nameBytes.length);
+
+                localParts.push(lfh, data);
+                centralParts.push(cdh);
+                offset += lfh.length + data.length;
+            }
+
+            let cdSize = 0;
+            for (const p of centralParts) cdSize += p.length;
+            const eocd = new Uint8Array(22);
+            const eov = new DataView(eocd.buffer);
+            eov.setUint32(0, 0x06054B50, true);
+            eov.setUint16(4, 0, true);
+            eov.setUint16(6, 0, true);
+            eov.setUint16(8, entries.length, true);
+            eov.setUint16(10, entries.length, true);
+            eov.setUint32(12, cdSize, true);
+            eov.setUint32(16, offset, true);
+            eov.setUint16(20, 0, true);
+
+            const zipOut = new Uint8Array(offset + cdSize + 22);
+            let pos = 0;
+            for (const p of localParts) { zipOut.set(p, pos); pos += p.length; }
+            for (const p of centralParts) { zipOut.set(p, pos); pos += p.length; }
+            zipOut.set(eocd, pos);
+            return zipOut;
+        }
+
+        function exportImagesAsZip(entries, zipName) {
+            const used = new Set();
+            const cleanEntries = entries.map(e => {
+                const rawName = e.name || generate10DigitName('jpg');
+                const dot = rawName.lastIndexOf('.');
+                const base = dot > 0 ? rawName.slice(0, dot) : rawName;
+                const ext = dot > 0 ? rawName.slice(dot) : '.jpg';
+                let outName = rawName;
+                let n = 2;
+                while (used.has(outName.toLowerCase())) { outName = `${base}_${n}${ext}`; n++; }
+                used.add(outName.toLowerCase());
+                return { name: outName, data: e.data, localDate: e.localDate };
+            });
+            const zipBytes = buildZipWithTimestamps(cleanEntries);
+            triggerDownload(new Blob([zipBytes], { type: 'application/zip' }), zipName || generate10DigitName('zip'));
         }
 
         // Upgraded raw-byte transferExif() used across ALL image tools (JPEG, PNG, WebP)
@@ -2420,9 +2792,11 @@
                     // Decode with imageOrientation:'none' so EXIF Orientation stays 100% intact with zero double-rotation!
                     const decoded = await decodeRawOrientation(file);
                     const id = 'img_' + Math.random().toString(36).slice(2, 11);
+                    const origDate = resolvePhotoOriginalDate(origBytes, imgFormat, file);
                     const item = {
                         id, file, name: file.name, origSize: origBytes.length,
                         imgObj: decoded.source, rawWidth: decoded.width, rawHeight: decoded.height,
+                        orientationBaked: Boolean(decoded.orientationBaked), origDate,
                         imgFormat, format: normMime, origBytes, originalDataUrl: dataUrl,
                         origMetaSegments, origMetaHash, origMetaBytesLen,
                         compressedDataUrl: null, compressedBytes: null, metaVerified: false
@@ -2525,7 +2899,7 @@
                         globalCanvas.toBlob(b => b ? resolve(b) : reject(new Error('toBlob failed')), tMime, qu);
                     });
                     const rawOut = new Uint8Array(await blob.arrayBuffer());
-                    return spliceRawMetadata(rawOut, fmt, item.origMetaSegments, w, h);
+                    return preserveMetadataOnBytes(item.origBytes, item.file, rawOut, tMime, w, h, item.orientationBaked).bytes;
                 };
 
                 let finalBytes;
@@ -2618,30 +2992,18 @@
         compDownloadAllBtn.addEventListener('click', async () => {
             const ready = batchFiles.filter(it => it.compressedBytes);
             if (!ready.length) return showToast('Click Compress button first', 'error');
-            if (ready.length === 1) {
-                const it = ready[0];
-                const ext = it.imgFormat === 'png' ? 'png' : it.imgFormat === 'webp' ? 'webp' : 'jpg';
-                const base = (it.name || 'photo').replace(/\.[^.]+$/, '');
-                triggerDownload(new Blob([it.compressedBytes], { type: it.format }), `${base}.${ext}`);
-                showToast('Photo downloaded!');
-                return;
-            }
             toggleLoader(true, 'Creating ZIP...');
             try {
-                const zip = new JSZip();
-                const used = new Set();
-                for (const it of ready) {
+                const entries = ready.map(it => {
                     const ext = it.imgFormat === 'png' ? 'png' : it.imgFormat === 'webp' ? 'webp' : 'jpg';
-                    let base = (it.name || 'photo').replace(/\.[^.]+$/, '');
-                    let outName = `${base}.${ext}`;
-                    let n = 2;
-                    while (used.has(outName)) { outName = `${base}_${n}.${ext}`; n++; }
-                    used.add(outName);
-                    zip.file(outName, it.compressedBytes);
-                }
-                const zipBlob = await zip.generateAsync({ type: 'blob' });
-                triggerDownload(zipBlob, `AEX_Compressed_${ready.length}_Photos.zip`);
-                showToast(`${ready.length} photos saved in ZIP!`);
+                    const base = (it.name || 'photo').replace(/\.[^.]+$/, '');
+                    return { name: `${base}.${ext}`, data: it.compressedBytes, localDate: it.origDate };
+                });
+                const zipName = ready.length === 1
+                    ? `${(ready[0].name || 'photo').replace(/\.[^.]+$/, '')}_compressed.zip`
+                    : `AEX_Compressed_${ready.length}_Photos.zip`;
+                exportImagesAsZip(entries, zipName);
+                showToast(`${ready.length} ${ready.length === 1 ? 'photo' : 'photos'} saved in ZIP with original metadata!`);
             } catch (err) {
                 showToast('ZIP error: ' + err.message, 'error');
             }
@@ -2655,7 +3017,7 @@
         const adjBri = document.getElementById('adj-bri'), adjCon = document.getElementById('adj-con'), adjSat = document.getElementById('adj-sat'), adjHue = document.getElementById('adj-hue'), adjSep = document.getElementById('adj-sep');
         const adjDownloadBtn = document.getElementById('adj-download-btn');
         
-        let adjImgObj = null, adjOriginalDataUrl = '', adjMime = '';
+        let adjImgObj = null, adjOriginalDataUrl = '', adjMime = '', adjOrigBytes = null, adjOrigFile = null;
 
         const resetAdjSliders = () => {
             adjBri.value = 100; adjCon.value = 100; adjSat.value = 100; adjHue.value = 0; adjSep.value = 0;
@@ -2679,10 +3041,12 @@
             });
         });
 
-        adjInput.addEventListener('change', (e) => {
+        adjInput.addEventListener('change', async (e) => {
             if(e.target.files.length) {
                 const file = e.target.files[0]; adjMime = file.type || 'image/jpeg';
                 if (!isImageFile(file)) { e.target.value = ''; return showToast('Please select an image', 'error'); }
+                adjOrigFile = file;
+                adjOrigBytes = new Uint8Array(await file.arrayBuffer());
                 const reader = new FileReader();
                 reader.onload = (ev) => {
                     adjOriginalDataUrl = ev.target.result;
@@ -2715,11 +3079,13 @@
             } finally {
                 globalCtx.filter = 'none';
             }
-            let dataUrl = globalCanvas.toDataURL(adjMime || 'image/jpeg', 0.85);
-            dataUrl = transferExif(adjOriginalDataUrl, dataUrl, adjMime || 'image/jpeg', globalCanvas.width, globalCanvas.height);
-            let ext = adjMime.includes('png') ? 'png' : (adjMime.includes('webp') ? 'webp' : 'jpg');
-            triggerDownload(dataUrl, generate10DigitName(ext));
-            showToast("Saved successfully!");
+            const outMime = (adjMime && /image\/(jpeg|png|webp)/i.test(adjMime)) ? adjMime : 'image/jpeg';
+            const rawBytes = dataUrlToUint8(globalCanvas.toDataURL(outMime, 0.90));
+            const preserved = preserveMetadataOnBytes(adjOrigBytes, adjOrigFile, rawBytes, outMime, globalCanvas.width, globalCanvas.height, true);
+            const ext = outMime.includes('png') ? 'png' : (outMime.includes('webp') ? 'webp' : 'jpg');
+            const base = (adjOrigFile && adjOrigFile.name) ? adjOrigFile.name.replace(/\.[^.]+$/, '') : generate10DigitName('img').replace(/\.[^.]+$/, '');
+            exportImagesAsZip([{ name: `${base}.${ext}`, data: preserved.bytes, localDate: preserved.localDate }], `${base}_adjusted.zip`);
+            showToast("Saved in ZIP with original metadata!");
         });
 
         // ======================================================================
@@ -3073,11 +3439,15 @@
         // TOOL 7: CROPPER
         // ======================================================================
         const cropInput = document.getElementById('crop-input'), cropInitUI = document.getElementById('crop-init-ui'), cropWorkspace = document.getElementById('crop-workspace'), cropImage = document.getElementById('crop-image'), cropDownloadBtn = document.getElementById('crop-download'), cropRatioSelect = document.getElementById('crop-ratio-select');
-        let cropper, cropOriginalMime = 'image/jpeg', cropOriginalDataUrl = '';
+        let cropper, cropOriginalMime = 'image/jpeg', cropOriginalDataUrl = '', cropOrigBytes = null, cropOrigFile = null;
         
-        cropInput.addEventListener('change', (e) => {
+        cropInput.addEventListener('change', async (e) => {
             if (e.target.files.length) {
-                const file = e.target.files[0]; cropOriginalMime = file.type;
+                const file = e.target.files[0];
+                if (!isImageFile(file)) { e.target.value = ''; return showToast('Please select an image', 'error'); }
+                cropOriginalMime = file.type || 'image/jpeg';
+                cropOrigFile = file;
+                cropOrigBytes = new Uint8Array(await file.arrayBuffer());
                 const reader = new FileReader();
                 reader.onload = (ev) => {
                     cropOriginalDataUrl = ev.target.result;
@@ -3166,11 +3536,13 @@
             if (!cropper) return;
             const cropCanvas = cropper.getCroppedCanvas();
             if (!cropCanvas) return showToast('Could not crop image', 'error');
-            const outMime = cropOriginalMime || 'image/jpeg';
-            let dataUrl = cropCanvas.toDataURL(outMime, 0.85);
-            dataUrl = transferExif(cropOriginalDataUrl, dataUrl, outMime, cropCanvas.width, cropCanvas.height);
-            let ext = outMime.includes('png') ? 'png' : (outMime.includes('webp') ? 'webp' : 'jpg');
-            triggerDownload(dataUrl, generate10DigitName(ext)); showToast('Cropped!');
+            const outMime = (cropOriginalMime && /image\/(jpeg|png|webp)/i.test(cropOriginalMime)) ? cropOriginalMime : 'image/jpeg';
+            const rawBytes = dataUrlToUint8(cropCanvas.toDataURL(outMime, 0.90));
+            const preserved = preserveMetadataOnBytes(cropOrigBytes, cropOrigFile, rawBytes, outMime, cropCanvas.width, cropCanvas.height, true);
+            const ext = outMime.includes('png') ? 'png' : (outMime.includes('webp') ? 'webp' : 'jpg');
+            const base = (cropOrigFile && cropOrigFile.name) ? cropOrigFile.name.replace(/\.[^.]+$/, '') : generate10DigitName('img').replace(/\.[^.]+$/, '');
+            exportImagesAsZip([{ name: `${base}.${ext}`, data: preserved.bytes, localDate: preserved.localDate }], `${base}_cropped.zip`);
+            showToast('Cropped & saved in ZIP with original metadata!');
         });
 
         // ======================================================================
@@ -3456,13 +3828,15 @@
         // TOOL 8: ROUND CORNERS
         // ======================================================================
         const curveInput = document.getElementById('curve-input'), curveInitUI = document.getElementById('curve-init-ui'), curveWorkspace = document.getElementById('curve-workspace'), curvePreviewCanvas = document.getElementById('curve-preview-canvas'), curveRadius = document.getElementById('curve-radius'), curveRadiusVal = document.getElementById('curve-radius-val'), curveDownloadBtn = document.getElementById('curve-download');
-        let curveImgObj = null;
+        let curveImgObj = null, curveOrigBytes = null, curveOrigFile = null;
         const curveCtx = curvePreviewCanvas.getContext('2d');
 
-        curveInput.addEventListener('change', (e) => {
+        curveInput.addEventListener('change', async (e) => {
             if(e.target.files.length) {
                 const file = e.target.files[0];
                 if (!isImageFile(file)) { e.target.value = ''; return showToast('Please select an image', 'error'); }
+                curveOrigFile = file;
+                curveOrigBytes = new Uint8Array(await file.arrayBuffer());
                 const reader = new FileReader();
                 reader.onload = (ev) => {
                     curveImgObj = new Image();
@@ -3487,6 +3861,7 @@
             const radius = parseInt(curveRadius.value), w = curveImgObj.width, h = curveImgObj.height;
             curvePreviewCanvas.width = w; curvePreviewCanvas.height = h;
             curveCtx.clearRect(0, 0, w, h);
+            curveCtx.save();
             curveCtx.beginPath();
             if (curveCtx.roundRect) { curveCtx.roundRect(0, 0, w, h, radius); } 
             else {
@@ -3498,12 +3873,16 @@
             curveCtx.closePath();
             curveCtx.clip();
             curveCtx.drawImage(curveImgObj, 0, 0, w, h);
+            curveCtx.restore();
         }
 
         curveDownloadBtn.addEventListener('click', () => {
             if(!curveImgObj) return;
-            triggerDownload(curvePreviewCanvas.toDataURL('image/png'), generate10DigitName("png"));
-            showToast("Downloaded!");
+            const rawBytes = dataUrlToUint8(curvePreviewCanvas.toDataURL('image/png'));
+            const preserved = preserveMetadataOnBytes(curveOrigBytes, curveOrigFile, rawBytes, 'image/png', curvePreviewCanvas.width, curvePreviewCanvas.height, true);
+            const base = (curveOrigFile && curveOrigFile.name) ? curveOrigFile.name.replace(/\.[^.]+$/, '') : generate10DigitName('img').replace(/\.[^.]+$/, '');
+            exportImagesAsZip([{ name: `${base}.png`, data: preserved.bytes, localDate: preserved.localDate }], `${base}_corners.zip`);
+            showToast("Saved in ZIP with original metadata!");
         });
 
         // ======================================================================
@@ -3582,7 +3961,7 @@
                 delete metaExifObj["0th"][piexif.ImageIFD.Model];
             }
             if(metaDatetime.value) {
-                let dtVal = metaDatetime.value; 
+                let dtVal = metaDatetime.value.slice(0, 19);
                 if(dtVal.length === 16) dtVal += ":00";
                 if (metaSecond.value !== "") {
                     const clampedSec = Math.max(0, Math.min(59, parseInt(metaSecond.value, 10) || 0));
@@ -3620,12 +3999,15 @@
         // TOOL 10: CONVERT FORMAT
         // ======================================================================
         const imgConvInput = document.getElementById('img-conv-input'), imgConvInitUI = document.getElementById('img-conv-init-ui'), imgConvWorkspace = document.getElementById('img-conv-workspace'), imgConvDownloadBtn = document.getElementById('img-conv-download');
-        let imgConvObj = null, imgConvOriginalDataUrl = '';
+        let imgConvObj = null, imgConvOriginalDataUrl = '', imgConvOrigBytes = null, imgConvOrigFile = null;
         
         imgConvInput.addEventListener('change', (e) => { if(e.target.files.length) { handleImgConvFile(e.target.files[0]); e.target.value = ''; } });
         
-        function handleImgConvFile(file) {
-            if (!isImageFile(file)) return showToast('Please select an image', 'error'); const reader = new FileReader();
+        async function handleImgConvFile(file) {
+            if (!isImageFile(file)) return showToast('Please select an image', 'error');
+            imgConvOrigFile = file;
+            imgConvOrigBytes = new Uint8Array(await file.arrayBuffer());
+            const reader = new FileReader();
             reader.onload = (e) => { 
                 imgConvOriginalDataUrl = e.target.result;
                 imgConvObj = new Image();
@@ -3650,9 +4032,11 @@
             if (targetFormat === 'image/jpeg') { globalCtx.fillStyle = '#FFFFFF'; globalCtx.fillRect(0, 0, globalCanvas.width, globalCanvas.height); }
             globalCtx.drawImage(imgConvObj, 0, 0, globalCanvas.width, globalCanvas.height);
             
-            let dataUrl = globalCanvas.toDataURL(targetFormat, outputQuality);
-            dataUrl = transferExif(imgConvOriginalDataUrl, dataUrl, targetFormat, globalCanvas.width, globalCanvas.height);
-            triggerDownload(dataUrl, generate10DigitName(ext)); showToast("Converted!");
+            const rawBytes = dataUrlToUint8(globalCanvas.toDataURL(targetFormat, outputQuality));
+            const preserved = preserveMetadataOnBytes(imgConvOrigBytes, imgConvOrigFile, rawBytes, targetFormat, globalCanvas.width, globalCanvas.height, true);
+            const base = (imgConvOrigFile && imgConvOrigFile.name) ? imgConvOrigFile.name.replace(/\.[^.]+$/, '') : generate10DigitName('img').replace(/\.[^.]+$/, '');
+            exportImagesAsZip([{ name: `${base}.${ext}`, data: preserved.bytes, localDate: preserved.localDate }], `${base}_${ext}.zip`);
+            showToast("Converted & saved in ZIP with original metadata!");
         });
 
         // ======================================================================
@@ -3701,11 +4085,8 @@
                 globalCtx.drawImage(mergeImgObj1, 0, 0); globalCtx.drawImage(mergeImgObj2, 0, mergeImgObj1.height, mergeImgObj1.width, img2NewHeight);
             }
             
-            let mergedDataUrl = globalCanvas.toDataURL('image/jpeg', 0.90); 
-            mergedDataUrl = transferExif(mergeOriginalDataUrl1, mergedDataUrl, 'image/jpeg', globalCanvas.width, globalCanvas.height);
-
+            const mergedDataUrl = globalCanvas.toDataURL('image/jpeg', 0.90);
             mergeResultPreview.src = mergedDataUrl; mergeResultContainer.classList.remove('hidden'); showToast("Merged!");
-            
             setTimeout(() => triggerDownload(mergedDataUrl, generate10DigitName("jpg")), 500);
         });
 
@@ -3713,7 +4094,7 @@
         // TOOL 12: WATERMARK
         // ======================================================================
         const wmInput = document.getElementById('wm-input'), wmInitUI = document.getElementById('wm-init-ui'), wmWorkspace = document.getElementById('wm-workspace'), wmPreviewCanvas = document.getElementById('wm-preview-canvas'), wmText = document.getElementById('wm-text'), wmColor = document.getElementById('wm-color'), wmSize = document.getElementById('wm-size'), wmSizeVal = document.getElementById('wm-size-val'), wmOpacity = document.getElementById('wm-opacity'), wmOpacityVal = document.getElementById('wm-opacity-val'), wmPosition = document.getElementById('wm-position'), wmDownloadBtn = document.getElementById('wm-download');
-        let wmImgObj = null, wmOriginalDataUrl = '';
+        let wmImgObj = null, wmOriginalDataUrl = '', wmOrigBytes = null, wmOrigFile = null;
         let wmFreeX = 0.5, wmFreeY = 0.5;
         let wmDragging = false, wmHoldTimer = null;
         const wmCtx = wmPreviewCanvas.getContext('2d');
@@ -3775,9 +4156,11 @@
         wmPreviewCanvas.addEventListener('pointerup', endWmDrag);
         wmPreviewCanvas.addEventListener('pointercancel', endWmDrag);
 
-        wmInput.addEventListener('change', (e) => {
+        wmInput.addEventListener('change', async (e) => {
             if(e.target.files.length) {
                 const file = e.target.files[0]; if (!isImageFile(file)) { e.target.value = ''; return showToast('Please select an image', 'error'); }
+                wmOrigFile = file;
+                wmOrigBytes = new Uint8Array(await file.arrayBuffer());
                 const reader = new FileReader();
                 reader.onload = (ev) => {
                     wmOriginalDataUrl = ev.target.result;
@@ -3902,9 +4285,11 @@
 
         wmDownloadBtn.addEventListener('click', () => {
             if(!wmImgObj) return;
-            let finalDataUrl = wmPreviewCanvas.toDataURL('image/jpeg', 0.90);
-            finalDataUrl = transferExif(wmOriginalDataUrl, finalDataUrl, 'image/jpeg', wmPreviewCanvas.width, wmPreviewCanvas.height);
-            triggerDownload(finalDataUrl, generate10DigitName("jpg")); showToast("Downloaded!");
+            const rawBytes = dataUrlToUint8(wmPreviewCanvas.toDataURL('image/jpeg', 0.90));
+            const preserved = preserveMetadataOnBytes(wmOrigBytes, wmOrigFile, rawBytes, 'image/jpeg', wmPreviewCanvas.width, wmPreviewCanvas.height, true);
+            const base = (wmOrigFile && wmOrigFile.name) ? wmOrigFile.name.replace(/\.[^.]+$/, '') : generate10DigitName('img').replace(/\.[^.]+$/, '');
+            exportImagesAsZip([{ name: `${base}.jpg`, data: preserved.bytes, localDate: preserved.localDate }], `${base}_watermarked.zip`);
+            showToast("Saved in ZIP with original metadata!");
         });
 
         // ======================================================================
@@ -4197,12 +4582,14 @@
             for (let i = 1; i <= pdf.numPages; i++) {
                 const page = await pdf.getPage(i);
                 const origViewport = page.getViewport({ scale: 1.0 });
-                const renderViewport = page.getViewport({ scale: dpiScale });
+                const renderViewport = page.getViewport({ scale: safePdfRenderScale(origViewport.width, origViewport.height, dpiScale) });
 
                 globalCanvas.width = Math.max(1, Math.floor(renderViewport.width));
                 globalCanvas.height = Math.max(1, Math.floor(renderViewport.height));
 
                 globalCtx.save();
+                globalCtx.setTransform(1, 0, 0, 1, 0, 0);
+                globalCtx.filter = 'none';
                 globalCtx.fillStyle = '#FFFFFF';
                 globalCtx.fillRect(0, 0, globalCanvas.width, globalCanvas.height);
                 await page.render({ canvasContext: globalCtx, viewport: renderViewport }).promise;
@@ -4779,6 +5166,8 @@
 
                     globalCanvas.width = Math.max(1, Math.floor(hiVp.width));
                     globalCanvas.height = Math.max(1, Math.floor(hiVp.height));
+                    globalCtx.setTransform(1, 0, 0, 1, 0, 0);
+                    globalCtx.filter = 'none';
                     globalCtx.fillStyle = '#FFFFFF';
                     globalCtx.fillRect(0, 0, globalCanvas.width, globalCanvas.height);
 
@@ -4850,8 +5239,8 @@
             if (!it || !it.compressedBytes) return showToast('Click Compress first', 'error');
             const ext = it.imgFormat === 'png' ? 'png' : it.imgFormat === 'webp' ? 'webp' : 'jpg';
             const base = (it.name || 'photo').replace(/\.[^.]+$/, '');
-            triggerDownload(new Blob([it.compressedBytes], { type: it.format }), `${base}.${ext}`);
-            showToast('Downloaded!');
+            exportImagesAsZip([{ name: `${base}.${ext}`, data: it.compressedBytes, localDate: it.origDate }], `${base}_compressed.zip`);
+            showToast('Saved in ZIP with original metadata!');
         };
 
         window.openCompCompare = function(id) {
@@ -4965,7 +5354,7 @@
             compDropZone.classList.remove('hidden');
 
             // 2. Adjust Colors
-            adjImgObj = null; adjOriginalDataUrl = ''; adjMime = '';
+            adjImgObj = null; adjOriginalDataUrl = ''; adjMime = ''; adjOrigBytes = null; adjOrigFile = null;
             adjPreview.src = '';
             resetAdjSliders();
             adjWorkspace.classList.add('hidden'); adjInitUI.classList.remove('hidden');
@@ -4996,7 +5385,7 @@
             // 7. Crop (Photo)
             if (cropper) { try { cropper.destroy(); } catch (_) {} cropper = null; }
             cropScaleX = 1; cropScaleY = 1;
-            cropOriginalDataUrl = ''; cropImage.src = '';
+            cropOriginalDataUrl = ''; cropOriginalMime = 'image/jpeg'; cropOrigBytes = null; cropOrigFile = null; cropImage.src = '';
             document.querySelectorAll('#crop-chip-bar .crop-chip').forEach(c => c.classList.toggle('active', c.dataset.ratio === 'NaN'));
             cropWorkspace.classList.add('hidden'); cropInitUI.classList.remove('hidden');
 
@@ -5011,7 +5400,7 @@
             pdfcropWorkspace.classList.add('hidden'); pdfcropInitUI.classList.remove('hidden');
 
             // 8. Corners
-            curveImgObj = null;
+            curveImgObj = null; curveOrigBytes = null; curveOrigFile = null;
             curvePreviewCanvas.width = 1; curvePreviewCanvas.height = 1;
             curveRadius.max = 500; curveRadius.value = 50; curveRadiusVal.textContent = '50px';
             curveWorkspace.classList.add('hidden'); curveInitUI.classList.remove('hidden');
@@ -5022,7 +5411,8 @@
             metaWorkspace.classList.add('hidden'); metaInitUI.classList.remove('hidden');
 
             // 10. Convert Format
-            imgConvObj = null; imgConvOriginalDataUrl = '';
+            imgConvObj = null; imgConvOriginalDataUrl = ''; imgConvOrigBytes = null; imgConvOrigFile = null;
+            const convFnEl = document.getElementById('img-conv-file-name'); if (convFnEl) convFnEl.textContent = 'Selected Image';
             document.getElementById('img-conv-format').value = 'image/jpeg';
             imgConvWorkspace.classList.add('hidden'); imgConvInitUI.classList.remove('hidden');
 
@@ -5038,7 +5428,7 @@
             mergeResultContainer.classList.add('hidden');
 
             // 12. Watermark
-            wmImgObj = null; wmOriginalDataUrl = ''; wmLogoObj = null;
+            wmImgObj = null; wmOriginalDataUrl = ''; wmOrigBytes = null; wmOrigFile = null; wmLogoObj = null;
             wmPreviewCanvas.width = 1; wmPreviewCanvas.height = 1;
             wmText.value = 'AEX TOOLS'; wmColor.value = '#ffffff';
             wmSize.value = 50; wmSizeVal.textContent = '50';
